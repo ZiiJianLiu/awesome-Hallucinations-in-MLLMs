@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="sp_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081224"/>
+      <stop offset="50%" stop-color="#12294D"/>
+      <stop offset="100%" stop-color="#0D2D3E"/>
+    </linearGradient>
+    <radialGradient id="sp_glowC" cx="50%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#2DD4BF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#081224" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sp_accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="sp_frameBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.38"/>
+    </linearGradient>
+    
+    <linearGradient id="sp_logo_bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B162C"/>
+      <stop offset="52%" stop-color="#16325C"/>
+      <stop offset="100%" stop-color="#0E2B3E"/>
+    </linearGradient>
+    <radialGradient id="sp_logo_coreGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B162C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sp_logo_rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_eyeGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="48%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_eyeInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1830"/>
+      <stop offset="100%" stop-color="#06101F"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_irisRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_prismTL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_prismTR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_prismBL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_prismBR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_beamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="sp_logo_beamLine" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <clipPath id="sp_logo_cardClip">
+      <rect x="8" y="8" width="496" height="496" rx="112"/>
+    </clipPath>
+
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="640" fill="url(#sp_bg)"/>
+  <rect x="0" y="0" width="1280" height="640" fill="url(#sp_glowC)"/>
+  <line x1="64" y1="0" x2="64" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="128" y1="0" x2="128" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="192" y1="0" x2="192" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="256" y1="0" x2="256" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="320" y1="0" x2="320" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="384" y1="0" x2="384" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="448" y1="0" x2="448" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="512" y1="0" x2="512" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="576" y1="0" x2="576" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="640" y1="0" x2="640" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="704" y1="0" x2="704" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="768" y1="0" x2="768" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="832" y1="0" x2="832" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="896" y1="0" x2="896" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="960" y1="0" x2="960" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="1024" y1="0" x2="1024" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="1088" y1="0" x2="1088" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="1152" y1="0" x2="1152" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="1216" y1="0" x2="1216" y2="640" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="64" x2="1280" y2="64" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="128" x2="1280" y2="128" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="192" x2="1280" y2="192" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="256" x2="1280" y2="256" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="320" x2="1280" y2="320" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="384" x2="1280" y2="384" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="448" x2="1280" y2="448" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="512" x2="1280" y2="512" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+    <line x1="0" y1="576" x2="1280" y2="576" stroke="#93C5FD" stroke-width="0.9" stroke-opacity="0.05"/>
+
+  <!-- Top and bottom slim accent bars -->
+  <rect x="0" y="0" width="1280" height="7" fill="url(#sp_accent)"/>
+  <rect x="0" y="633" width="1280" height="7" fill="#16325C"/>
+
+  <!-- Centered clean card frame with >=56px safe margins -->
+  <rect x="56" y="48" width="1168" height="544" rx="28" fill="#0B192E" fill-opacity="0.72" stroke="url(#sp_frameBorder)" stroke-width="1.6"/>
+
+  <!-- Centered vector logo (152x152) -->
+  <g transform="translate(564, 84) scale(0.296875)">
+    
+  <g clip-path="url(#sp_logo_cardClip)">
+    <!-- Smooth deep-navy diagonal gradient badge -->
+    <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#sp_logo_bgGrad)"/>
+    <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#sp_logo_coreGlow)"/>
+
+    <!-- Fine precision optical coordinate rings -->
+    <circle cx="256" cy="236" r="168" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-opacity="0.22" stroke-dasharray="5 9"/>
+    <circle cx="256" cy="236" r="140" fill="none" stroke="#5EEAD4" stroke-width="1.4" stroke-opacity="0.26"/>
+
+    <!-- Minimal cardinal ticks -->
+    <line x1="256" y1="58" x2="256" y2="76" stroke="#7DD3FC" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.65"/>
+    <line x1="256" y1="396" x2="256" y2="408" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+    <line x1="78" y1="236" x2="94" y2="236" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.72"/>
+    <line x1="418" y1="236" x2="434" y2="236" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.72"/>
+
+    <!-- Left incoming warm-amber dashed "hallucination wave" -->
+    <path d="M 38 206 C 76 176, 110 232, 148 212 C 174 198, 192 218, 210 232"
+          fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 9" stroke-opacity="0.95"/>
+    <path d="M 42 268 C 80 296, 114 242, 152 256 C 176 264, 192 250, 210 240"
+          fill="none" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 9" stroke-opacity="0.72"/>
+    <circle cx="72" cy="236" r="5" fill="#F59E0B" fill-opacity="0.9"/>
+    <circle cx="112" cy="192" r="3.6" fill="#FCD34D" fill-opacity="0.78"/>
+
+    <!-- Right emerging clean luminous grounded beam -->
+    <polygon points="292,236 474,186 474,286" fill="url(#sp_logo_beamGrad)"/>
+    <line x1="292" y1="236" x2="466" y2="236" stroke="url(#sp_logo_beamLine)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="300" y1="226" x2="452" y2="202" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.82"/>
+    <line x1="300" y1="246" x2="452" y2="270" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.82"/>
+
+    <!-- Crisp high-contrast multimodal eye / optical aperture -->
+    <path d="M 92 236 C 144 148, 199 124, 256 124 C 313 124, 368 148, 420 236 C 368 324, 313 348, 256 348 C 199 348, 144 324, 92 236 Z"
+          fill="url(#sp_logo_eyeInner)" stroke="url(#sp_logo_eyeGrad)" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M 116 236 C 160 164, 206 144, 256 144 C 306 144, 352 164, 396 236 C 352 308, 306 328, 256 328 C 206 328, 160 308, 116 236 Z"
+          fill="none" stroke="#E0F2FE" stroke-width="1.6" stroke-opacity="0.28"/>
+
+    <!-- Crisp iris aperture -->
+    <circle cx="256" cy="236" r="76" fill="#0B1E38" stroke="url(#sp_logo_irisRing)" stroke-width="3.6"/>
+    <circle cx="256" cy="236" r="62" fill="#08162A" stroke="#7DD3FC" stroke-width="1.2" stroke-opacity="0.45"/>
+
+    <!-- Razor-sharp 4-facet metallic/glass diamond prism -->
+    <polygon points="256,162 198,236 256,236" fill="url(#sp_logo_prismTL)"/>
+    <polygon points="256,162 314,236 256,236" fill="url(#sp_logo_prismTR)"/>
+    <polygon points="256,310 198,236 256,236" fill="url(#sp_logo_prismBL)"/>
+    <polygon points="256,310 314,236 256,236" fill="url(#sp_logo_prismBR)"/>
+    <polygon points="256,162 314,236 256,310 198,236" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" stroke-opacity="0.92"/>
+    <line x1="256" y1="162" x2="256" y2="310" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.42"/>
+    <line x1="198" y1="236" x2="314" y2="236" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.42"/>
+
+    <!-- Luminous central core -->
+    <circle cx="256" cy="236" r="16" fill="#FFFFFF"/>
+    <circle cx="256" cy="236" r="8.2" fill="#16325C"/>
+    <circle cx="261.2" cy="230.8" r="2.8" fill="#BAE6FD"/>
+
+    <!-- 5-Level Pipeline Nodes along lower arc (Data -> Module -> Token -> Model -> Response) -->
+    <path d="M 126 398 Q 256 448 386 398" fill="none" stroke="#93C5FD" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round"/>
+    <circle cx="126" cy="398" r="13.5" fill="#0B162C" stroke="#F59E0B" stroke-width="4"/>
+    <circle cx="126" cy="398" r="5" fill="#F59E0B"/>
+
+    <circle cx="188" cy="418" r="13.5" fill="#0B162C" stroke="#FBBF24" stroke-width="4"/>
+    <circle cx="188" cy="418" r="5" fill="#FBBF24"/>
+
+    <circle cx="256" cy="426" r="15.5" fill="#0B162C" stroke="#2DD4BF" stroke-width="4.5"/>
+    <circle cx="256" cy="426" r="6" fill="#2DD4BF"/>
+
+    <circle cx="324" cy="418" r="13.5" fill="#0B162C" stroke="#60A5FA" stroke-width="4"/>
+    <circle cx="324" cy="418" r="5" fill="#60A5FA"/>
+
+    <circle cx="386" cy="398" r="13.5" fill="#0B162C" stroke="#7DD3FC" stroke-width="4"/>
+    <circle cx="386" cy="398" r="5" fill="#E0F2FE"/>
+  </g>
+
+  <!-- Crisp inner glass rim highlight -->
+  <rect x="9" y="9" width="494" height="494" rx="111" fill="none" stroke="url(#sp_logo_rimGrad)" stroke-width="2.4"/>
+
+  </g>
+
+  <!-- Eyebrow -->
+  <text x="640" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700"
+        letter-spacing="2.4" fill="#93C5FD" text-anchor="middle">PROCEEDINGS OF THE IEEE SURVEY COMPANION  ·  2018–2026</text>
+
+  <!-- Main Title -->
+  <text x="640" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="52" font-weight="800"
+        fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.8">Awesome Hallucinations in MLLMs</text>
+
+  <!-- Subtitle -->
+  <text x="640" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="400"
+        fill="#CBD5E1" text-anchor="middle">From Pipeline Taxonomy to Mitigation and Evaluation</text>
+
+  <!-- 3 crisp metric chips -->
+  <g transform="translate(0, 418)">
+    <rect x="250" y="0" width="236" height="56" rx="14" fill="#102440" stroke="#60A5FA" stroke-width="1.8"/>
+    <text x="368" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">576+ Papers</text>
+
+    <rect x="522" y="0" width="236" height="56" rx="14" fill="#0E2A2B" stroke="#2DD4BF" stroke-width="1.8"/>
+    <text x="640" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">420 Mitigations</text>
+
+    <rect x="794" y="0" width="236" height="56" rx="14" fill="#261A0D" stroke="#F59E0B" stroke-width="1.8"/>
+    <text x="912" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">125 Benchmarks</text>
+  </g>
+
+  <!-- Centered 5-level pipeline strip -->
+  <g transform="translate(332.0, 510)">
+    <rect x="0.0" y="0.0" width="92" height="40" rx="20.0" fill="#261A0D" stroke="#F59E0B" stroke-width="1.6" stroke-opacity="0.92"/>
+  <circle cx="18.0" cy="20.0" r="4.2" fill="#F59E0B"/>
+  <text x="56.0" y="25.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC" text-anchor="middle">Data</text>
+  <line x1="96.0" y1="20.0" x2="108.0" y2="20.0" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="103.5,15.8 109.0,20.0 103.5,24.2" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114.0" y="0.0" width="110" height="40" rx="20.0" fill="#241E0F" stroke="#FBBF24" stroke-width="1.6" stroke-opacity="0.92"/>
+  <circle cx="132.0" cy="20.0" r="4.2" fill="#FBBF24"/>
+  <text x="179.0" y="25.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC" text-anchor="middle">Module</text>
+  <line x1="228.0" y1="20.0" x2="240.0" y2="20.0" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="235.5,15.8 241.0,20.0 235.5,24.2" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="246.0" y="0.0" width="98" height="40" rx="20.0" fill="#0E2A2B" stroke="#2DD4BF" stroke-width="1.6" stroke-opacity="0.92"/>
+  <circle cx="264.0" cy="20.0" r="4.2" fill="#2DD4BF"/>
+  <text x="305.0" y="25.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC" text-anchor="middle">Token</text>
+  <line x1="348.0" y1="20.0" x2="360.0" y2="20.0" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="355.5,15.8 361.0,20.0 355.5,24.2" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="366.0" y="0.0" width="98" height="40" rx="20.0" fill="#102440" stroke="#60A5FA" stroke-width="1.6" stroke-opacity="0.92"/>
+  <circle cx="384.0" cy="20.0" r="4.2" fill="#60A5FA"/>
+  <text x="425.0" y="25.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC" text-anchor="middle">Model</text>
+  <line x1="468.0" y1="20.0" x2="480.0" y2="20.0" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="475.5,15.8 481.0,20.0 475.5,24.2" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="486.0" y="0.0" width="130" height="40" rx="20.0" fill="#0F2B3D" stroke="#7DD3FC" stroke-width="1.6" stroke-opacity="0.92"/>
+  <circle cx="504.0" cy="20.0" r="4.2" fill="#7DD3FC"/>
+  <text x="561.0" y="25.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC" text-anchor="middle">Response</text>
+  </g>
+</svg>

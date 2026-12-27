@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="./assets/hero_banner.png" width="100%" alt="Awesome Hallucinations in MLLMs Banner" />
+<img src="./assets/hero_banner.svg" width="100%" alt="Awesome Hallucinations in MLLMs Banner" />
 
 <br />
 
