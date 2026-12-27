@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Hallucinations in MLLMs — Interactive Paper Explorer</title>
+  <meta name="description" content="Search and filter 576+ curated papers on MLLM hallucinations (mitigations, benchmarks, and surveys, 2018–2026)." />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --navy: #1b365d;
+      --blue: #4673ac;
+      --teal: #5fa3a8;
+      --amber: #e68a3e;
+      --badge-pr-bg: #e0f2fe;
+      --badge-pr-fg: #0c4a6e;
+      --badge-arxiv-bg: #f1f5f9;
+      --badge-arxiv-fg: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111c30;
+      --surface-alt: #16243d;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --border: #223552;
+      --navy: #7dd3fc;
+      --blue: #60a5fa;
+      --teal: #5fa3a8;
+      --amber: #f5b041;
+      --badge-pr-bg: #12334d;
+      --badge-pr-fg: #7dd3fc;
+      --badge-arxiv-bg: #1d2d45;
+      --badge-arxiv-fg: #cbd5e1;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f2038 0%, #163154 55%, #123a46 100%);
+      color: #f8fafc;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, #e68a3e, #5fa3a8, #4673ac) 1;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 3px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+    .btn-accent {
+      background: #e68a3e;
+      border-color: #e68a3e;
+      color: #0f172a;
+    }
+    .btn-accent:hover { background: #f59e0b; border-color: #f59e0b; }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* KPI Cards */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--kpi-color, var(--blue));
+    }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--kpi-color, var(--blue)); }
+    .kpi.active { border-color: var(--kpi-color, var(--blue)); background: var(--surface-alt); }
+    .kpi-label { font-size: 0.78rem; font-weight: 600; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-value { font-size: 1.7rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1 1 280px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(70, 115, 172, 0.18); }
+    .filters-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+    select, .reset-btn {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .reset-btn {
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .reset-btn:hover { border-color: var(--amber); color: var(--text); }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 2px 14px;
+      font-size: 0.88rem;
+      color: var(--subtle);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Paper Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-pr { background: var(--badge-pr-bg); color: var(--badge-pr-fg); }
+    .badge-arxiv { background: var(--badge-arxiv-bg); color: var(--badge-arxiv-fg); }
+    .badge-cat-mit { background: rgba(70, 115, 172, 0.14); color: var(--blue); }
+    .badge-cat-ben { background: rgba(95, 163, 168, 0.16); color: #2d767c; }
+    .badge-cat-sur { background: rgba(230, 138, 62, 0.16); color: #b85d19; }
+    [data-theme="dark"] .badge-cat-ben { color: #7dd3fc; }
+    [data-theme="dark"] .badge-cat-sur { color: #f5b041; }
+    .date-label { font-size: 0.76rem; color: var(--subtle); font-variant-numeric: tabular-nums; }
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .card-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--blue); text-decoration: underline; }
+    .card-subcat { font-size: 0.78rem; font-weight: 600; color: var(--teal); }
+    .card-summary {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--subtle);
+    }
+    .paper-link {
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .paper-link:hover { text-decoration: underline; }
+
+    /* Empty & Load More */
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--subtle);
+    }
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .load-more-btn {
+      padding: 10px 24px;
+      border-radius: 10px;
+      border: 1px solid var(--blue);
+      background: var(--surface);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .load-more-btn:hover { background: var(--blue); color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .modal pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      color: var(--text);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .modal-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-btn.primary { background: #1b365d; border-color: #1b365d; color: #fff; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--subtle);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <img src="./logo.svg" alt="Awesome Hallucinations in MLLMs Logo" />
+        <div>
+          <div class="eyebrow">Proceedings of the IEEE Survey Companion · 2018–2026</div>
+          <h1>Awesome Hallucinations in MLLMs</h1>
+          <p class="subtitle">Interactive Explorer · Data → Module → Token → Model → Response</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-accent" id="citeBtn" type="button">Copy BibTeX</button>
+        <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">Dark Mode</button>
+        <a class="btn" href="https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis" aria-label="Collection summary">
+      <button class="kpi active" data-cat="All" style="--kpi-color:#4673ac;" type="button">
+        <div class="kpi-label">Total Papers</div>
+        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-sub">2018 – Dec 2026</div>
+      </button>
+      <button class="kpi" data-cat="Mitigation" style="--kpi-color:#4673ac;" type="button">
+        <div class="kpi-label">Mitigations</div>
+        <div class="kpi-value" id="kpiMit">—</div>
+        <div class="kpi-sub">4 method families</div>
+      </button>
+      <button class="kpi" data-cat="Benchmark" style="--kpi-color:#5fa3a8;" type="button">
+        <div class="kpi-label">Benchmarks</div>
+        <div class="kpi-value" id="kpiBen">—</div>
+        <div class="kpi-sub">Dis / Gen / Dis &amp; Gen</div>
+      </button>
+      <button class="kpi" data-cat="Survey" style="--kpi-color:#e68a3e;" type="button">
+        <div class="kpi-label">Surveys</div>
+        <div class="kpi-value" id="kpiSur">—</div>
+        <div class="kpi-sub">LLM &amp; MLLM reviews</div>
+      </button>
+    </section>
+
+    <section class="controls" aria-label="Search and filter">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search by title, method, metric, venue, or keyword (e.g., RLAIF-V, POPE, CVPR, video, decoding)..." />
+      </div>
+      <div class="filters-row">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="All">All Categories</option>
+          <option value="Mitigation">Mitigation Methods</option>
+          <option value="Benchmark">Benchmarks</option>
+          <option value="Survey">Surveys &amp; Reviews</option>
+        </select>
+        <select id="subcatFilter" aria-label="Filter by subcategory">
+          <option value="All">All Subcategories</option>
+        </select>
+        <select id="yearFilter" aria-label="Filter by year">
+          <option value="All">All Years</option>
+        </select>
+        <select id="venueFilter" aria-label="Filter by publication status">
+          <option value="All">All Venues</option>
+          <option value="PR">Peer-Reviewed Only</option>
+          <option value="ARXIV">arXiv Preprints Only</option>
+        </select>
+        <select id="sortFilter" aria-label="Sort papers">
+          <option value="newest">Sort: Newest First</option>
+          <option value="oldest">Sort: Oldest First</option>
+          <option value="title">Sort: Title A–Z</option>
+        </select>
+        <button id="resetBtn" class="reset-btn" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <span id="resultCount">Loading papers...</span>
+      <span id="updatedDate"></span>
+    </div>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <div class="load-more-wrap">
+      <button id="loadMoreBtn" class="load-more-btn" type="button" hidden>Load More</button>
+    </div>
+  </main>
+
+  <footer>
+    Companion explorer for <em>A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation</em> ·
+    <a href="https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs" target="_blank" rel="noopener">View on GitHub</a> · MIT License
+  </footer>
+
+  <div id="citeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="citeTitle">
+    <div class="modal">
+      <h2 id="citeTitle">Cite Our Survey (BibTeX)</h2>
+      <pre id="bibtexText">@article{liu2026survey_mllm_hallucination,
+  title={A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation},
+  author={Liu, Zijian and Wu, Chu and Duan, Junxian and Shan, Caifeng and Yang, Ming-Hsuan and Fu, Chaoyou and He, Ran},
+  journal={Under Revision, Proceedings of the IEEE},
+  year={2026}
+}</pre>
+      <div class="modal-actions">
+        <button class="modal-btn" id="closeModalBtn" type="button">Close</button>
+        <button class="modal-btn primary" id="copyBibBtn" type="button">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status">Copied!</div>
+
+  <script>
+    const PAGE_SIZE = 60;
+    let allPapers = [];
+    let filtered = [];
+    let shown = PAGE_SIZE;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function populateSubcats() {
+      const cat = $("categoryFilter").value;
+      const cur = $("subcatFilter").value;
+      const set = new Set();
+      allPapers.forEach((p) => {
+        if (cat === "All" || p.category === cat) set.add(p.subcategory);
+      });
+      const list = Array.from(set).sort();
+      $("subcatFilter").innerHTML = `<option value="All">All Subcategories</option>` +
+        list.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      if (list.includes(cur)) $("subcatFilter").value = cur;
+    }
+
+    function populateYears() {
+      const years = Array.from(new Set(allPapers.map((p) => p.year))).sort((a, b) => b - a);
+      $("yearFilter").innerHTML = `<option value="All">All Years</option>` +
+        years.map((y) => `<option value="${y}">${y}</option>`).join("");
+    }
+
+    function syncKpiActive(cat) {
+      document.querySelectorAll(".kpi").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+    }
+
+    function applyFilters() {
+      const q = $("searchInput").value.trim().toLowerCase();
+      const cat = $("categoryFilter").value;
+      const sub = $("subcatFilter").value;
+      const yr = $("yearFilter").value;
+      const vf = $("venueFilter").value;
+      const sort = $("sortFilter").value;
+
+      syncKpiActive(cat);
+
+      filtered = allPapers.filter((p) => {
+        if (cat !== "All" && p.category !== cat) return false;
+        if (sub !== "All" && p.subcategory !== sub) return false;
+        if (yr !== "All" && String(p.year) !== yr) return false;
+        if (vf === "PR" && !p.peer_reviewed) return false;
+        if (vf === "ARXIV" && p.peer_reviewed) return false;
+        if (q) {
+          const hay = `${p.title} ${p.venue} ${p.subcategory} ${p.summary} ${p.task} ${p.metric} ${p.year}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "newest") {
+        filtered.sort((a, b) => b.date_sort.localeCompare(a.date_sort) || a.title.localeCompare(b.title));
+      } else if (sort === "oldest") {
+        filtered.sort((a, b) => a.date_sort.localeCompare(b.date_sort) || a.title.localeCompare(b.title));
+      } else {
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+      }
+
+      shown = PAGE_SIZE;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const slice = filtered.slice(0, shown);
+      $("resultCount").textContent = `Showing ${slice.length} of ${filtered.length} matching papers (${allPapers.length} total)`;
+      const grid = $("grid");
+
+      if (!slice.length) {
+        grid.innerHTML = `<div class="empty"><strong>No matching papers found.</strong><br/>Try clearing a filter or broadening your search term.</div>`;
+        $("loadMoreBtn").hidden = true;
+        return;
+      }
+
+      grid.innerHTML = slice.map((p) => {
+        const catClass = p.category === "Mitigation" ? "badge-cat-mit" : p.category === "Benchmark" ? "badge-cat-ben" : "badge-cat-sur";
+        const venueClass = p.peer_reviewed ? "badge-pr" : "badge-arxiv";
+        const metricInfo = p.metric ? `Metric: ${escapeHtml(p.metric)}` : escapeHtml(p.subcategory);
+        return `<article class="card">
+          <div class="card-top">
+            <div class="tags">
+              <span class="badge ${catClass}">${escapeHtml(p.category)}</span>
+              <span class="badge ${venueClass}">${escapeHtml(p.venue)}</span>
+            </div>
+            <span class="date-label">${escapeHtml(p.date || p.year)}</span>
+          </div>
+          <h3 class="card-title"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></h3>
+          <div class="card-subcat">${escapeHtml(p.subcategory)}</div>
+          <p class="card-summary">${escapeHtml(p.summary)}</p>
+          <div class="card-footer">
+            <span>${metricInfo}</span>
+            <a class="paper-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">Read Paper ↗</a>
+          </div>
+        </article>`;
+      }).join("");
+
+      const rem = filtered.length - slice.length;
+      $("loadMoreBtn").hidden = rem <= 0;
+      if (rem > 0) $("loadMoreBtn").textContent = `Load More (${rem} remaining)`;
+    }
+
+    async function init() {
+      // Restore theme
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        $("themeBtn").textContent = "Light Mode";
+      }
+
+      const res = await fetch("./papers.json");
+      const data = await res.json();
+      allPapers = data.papers;
+      $("kpiTotal").textContent = data.counts.total;
+      $("kpiMit").textContent = data.counts.mitigation;
+      $("kpiBen").textContent = data.counts.benchmark;
+      $("kpiSur").textContent = data.counts.survey;
+      $("updatedDate").textContent = `Updated ${data.updated}`;
+
+      populateSubcats();
+      populateYears();
+      applyFilters();
+    }
+
+    // Events
+    $("searchInput").addEventListener("input", applyFilters);
+    $("categoryFilter").addEventListener("change", () => { populateSubcats(); applyFilters(); });
+    $("subcatFilter").addEventListener("change", applyFilters);
+    $("yearFilter").addEventListener("change", applyFilters);
+    $("venueFilter").addEventListener("change", applyFilters);
+    $("sortFilter").addEventListener("change", applyFilters);
+
+    document.querySelectorAll(".kpi").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("categoryFilter").value = btn.dataset.cat;
+        populateSubcats();
+        applyFilters();
+      });
+    });
+
+    $("resetBtn").addEventListener("click", () => {
+      $("searchInput").value = "";
+      $("categoryFilter").value = "All";
+      populateSubcats();
+      $("subcatFilter").value = "All";
+      $("yearFilter").value = "All";
+      $("venueFilter").value = "All";
+      $("sortFilter").value = "newest";
+      applyFilters();
+    });
+
+    $("loadMoreBtn").addEventListener("click", () => {
+      shown += PAGE_SIZE;
+      renderGrid();
+    });
+
+    $("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    });
+
+    $("citeBtn").addEventListener("click", () => $("citeModal").classList.add("open"));
+    $("closeModalBtn").addEventListener("click", () => $("citeModal").classList.remove("open"));
+    $("citeModal").addEventListener("click", (e) => {
+      if (e.target === $("citeModal")) $("citeModal").classList.remove("open");
+    });
+    $("copyBibBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("bibtexText").textContent);
+        showToast("BibTeX copied to clipboard!");
+      } catch {
+        showToast("Please select and copy manually.");
+      }
+    });
+
+    init().catch((err) => {
+      $("resultCount").textContent = "Failed to load papers.json";
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

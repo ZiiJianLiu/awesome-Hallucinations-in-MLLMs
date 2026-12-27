@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420">
+  <!-- Clean rounded dark-navy hero card (zero unclipped overflow) -->
+  <rect x="6" y="6" width="1588" height="408" rx="28" fill="#0F2038"/>
+
+  <!-- Subtle internal layered color washes (kept strictly inside card) -->
+  <ellipse cx="1290" cy="210" rx="290" ry="185" fill="#183A5E" fill-opacity="0.46"/>
+  <ellipse cx="1435" cy="310" rx="145" ry="90" fill="#154E5A" fill-opacity="0.34"/>
+  <ellipse cx="210" cy="210" rx="185" ry="175" fill="#1B3C68" fill-opacity="0.38"/>
+
+  <!-- Subtle architectural grid strictly inside card -->
+  <line x1="116" y1="26" x2="116" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="196" y1="26" x2="196" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="276" y1="26" x2="276" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="356" y1="26" x2="356" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="436" y1="26" x2="436" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="516" y1="26" x2="516" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="596" y1="26" x2="596" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="676" y1="26" x2="676" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="756" y1="26" x2="756" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="836" y1="26" x2="836" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="916" y1="26" x2="916" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="996" y1="26" x2="996" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="1076" y1="26" x2="1076" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="1156" y1="26" x2="1156" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="1236" y1="26" x2="1236" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="1316" y1="26" x2="1316" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="1396" y1="26" x2="1396" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="1476" y1="26" x2="1476" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="1556" y1="26" x2="1556" y2="394" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="36" y1="106" x2="1564" y2="106" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="36" y1="186" x2="1564" y2="186" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="36" y1="266" x2="1564" y2="266" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+  <line x1="36" y1="346" x2="1564" y2="346" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.055"/>
+
+  <!-- Top segmented 3-color accent bar (amber -> teal -> blue) -->
+  <rect x="34" y="6" width="510" height="5" rx="2.5" fill="#E68A3E"/>
+  <rect x="545" y="6" width="510" height="5" rx="2.5" fill="#5FA3A8"/>
+  <rect x="1056" y="6" width="510" height="5" rx="2.5" fill="#4673AC"/>
+
+  <!-- Subtle right-side concentric arc motifs (kept inside card bounds) -->
+  <circle cx="1390" cy="200" r="148" fill="none" stroke="#5FA3A8" stroke-width="1.3" stroke-opacity="0.20" stroke-dasharray="6 9"/>
+  <circle cx="1390" cy="200" r="112" fill="none" stroke="#7DD3FC" stroke-width="1.1" stroke-opacity="0.16"/>
+  <circle cx="1390" cy="200" r="4" fill="#5FA3A8" fill-opacity="0.5"/>
+  <circle cx="1478" cy="112" r="3" fill="#7DD3FC" fill-opacity="0.45"/>
+
+  <!-- Embedded Survey Logo on the left (clean floating emblem) -->
+  <g transform="translate(64, 88) scale(0.4765625)">
+
+  <!-- Rich deep-navy rounded-square badge with strictly contained depth -->
+  <rect x="8" y="8" width="496" height="496" rx="110" fill="#122645"/>
+  <!-- Contained subtle corner highlights kept completely inside the badge -->
+  <rect x="20" y="20" width="472" height="472" rx="98" fill="#173359" fill-opacity="0.72"/>
+  <rect x="34" y="34" width="444" height="444" rx="86" fill="#132948" fill-opacity="0.75"/>
+  <!-- Subtle centered optical bloom (radius 195 stays strictly inside 256±220) -->
+  <circle cx="256" cy="236" r="196" fill="#1F4A75" fill-opacity="0.28"/>
+  <!-- Inner frame bevel -->
+  <rect x="16" y="16" width="480" height="480" rx="102" fill="none" stroke="#5FA3A8" stroke-width="2.6" stroke-opacity="0.45"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#7DD3FC" stroke-width="1.1" stroke-opacity="0.18"/>
+
+  <!-- Soft optical ambient halos -->
+  <circle cx="256" cy="236" r="176" fill="#3B6AA0" fill-opacity="0.14"/>
+  <circle cx="256" cy="236" r="134" fill="#5FA3A8" fill-opacity="0.12"/>
+
+  <!-- Fine optical coordinate rings -->
+  <circle cx="256" cy="236" r="162" fill="none" stroke="#93C5FD" stroke-width="1.4" stroke-opacity="0.26" stroke-dasharray="6 9"/>
+  <circle cx="256" cy="236" r="138" fill="none" stroke="#5FA3A8" stroke-width="1.6" stroke-opacity="0.34"/>
+
+  <!-- Subtle crosshair ticks on outer coordinate ring -->
+  <line x1="256" y1="62" x2="256" y2="82" stroke="#7DD3FC" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="256" y1="390" x2="256" y2="406" stroke="#5FA3A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.45"/>
+  <line x1="82" y1="236" x2="98" y2="236" stroke="#E68A3E" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.72"/>
+  <line x1="414" y1="236" x2="430" y2="236" stroke="#7DD3FC" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.72"/>
+
+  <!-- Left incoming warm-amber dashed "hallucination wave" -->
+  <path d="M 44 202 C 82 174, 114 232, 152 212 C 176 200, 192 218, 208 232"
+        fill="none" stroke="#E68A3E" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="11 9" stroke-opacity="0.95"/>
+  <path d="M 48 268 C 84 294, 118 242, 154 256 C 176 264, 192 250, 208 240"
+        fill="none" stroke="#F5B041" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="7 9" stroke-opacity="0.72"/>
+  <circle cx="72" cy="236" r="5.5" fill="#E68A3E" fill-opacity="0.88"/>
+  <circle cx="116" cy="190" r="4.2" fill="#F5B041" fill-opacity="0.78"/>
+  <circle cx="96" cy="278" r="3.2" fill="#E68A3E" fill-opacity="0.6"/>
+
+  <!-- Right emerging clean grounded light beam -->
+  <polygon points="296,236 462,190 462,282" fill="#5FA3A8" fill-opacity="0.16"/>
+  <polygon points="296,236 460,214 460,258" fill="#7DD3FC" fill-opacity="0.14"/>
+  <line x1="296" y1="236" x2="462" y2="236" stroke="#7DD3FC" stroke-width="6.5" stroke-linecap="round"/>
+  <line x1="302" y1="226" x2="448" y2="204" stroke="#5FA3A8" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8"/>
+  <line x1="302" y1="246" x2="448" y2="268" stroke="#5FA3A8" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8"/>
+
+  <!-- Stylized multimodal eye / optical aperture (luminous teal-blue contour) -->
+  <path d="M 94 236 C 146 150, 200 128, 256 128 C 312 128, 366 150, 418 236 C 366 322, 312 344, 256 344 C 200 344, 146 322, 94 236 Z"
+        fill="#0E1F38" fill-opacity="0.78" stroke="#5FA3A8" stroke-width="11" stroke-linejoin="round"/>
+  <!-- Left amber accent arc on aperture -->
+  <path d="M 94 236 C 130 176, 168 148, 210 135"
+        fill="none" stroke="#E68A3E" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 94 236 C 130 296, 168 324, 210 337"
+        fill="none" stroke="#E68A3E" stroke-width="11" stroke-linecap="round" stroke-opacity="0.85"/>
+  <!-- Right sky-blue accent arc on aperture -->
+  <path d="M 302 135 C 344 148, 382 176, 418 236"
+        fill="none" stroke="#7DD3FC" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 302 337 C 344 324, 382 296, 418 236"
+        fill="none" stroke="#60A5FA" stroke-width="11" stroke-linecap="round"/>
+  <!-- Inner luminous rim -->
+  <path d="M 118 236 C 162 166, 207 146, 256 146 C 305 146, 350 166, 394 236 C 350 306, 305 326, 256 326 C 207 326, 162 306, 118 236 Z"
+        fill="none" stroke="#BAE6FD" stroke-width="1.8" stroke-opacity="0.34"/>
+
+  <!-- Faceted Prism Iris -->
+  <circle cx="256" cy="236" r="74" fill="#183457" stroke="#5FA3A8" stroke-width="3.8"/>
+  <circle cx="256" cy="236" r="60" fill="#0F2540" stroke="#7DD3FC" stroke-width="1.6" stroke-opacity="0.52"/>
+
+  <!-- 4-facet luminous prism crystal -->
+  <polygon points="256,166 200,236 256,236" fill="#E0F2FE"/>
+  <polygon points="256,166 312,236 256,236" fill="#5FA3A8"/>
+  <polygon points="256,306 200,236 256,236" fill="#60A5FA"/>
+  <polygon points="256,306 312,236 256,236" fill="#2A4E82"/>
+  <polygon points="256,166 312,236 256,306 200,236" fill="none" stroke="#F8FAFC" stroke-width="2.6" stroke-linejoin="round" stroke-opacity="0.95"/>
+  <!-- Facet ridge lines -->
+  <line x1="256" y1="166" x2="256" y2="306" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.45"/>
+  <line x1="200" y1="236" x2="312" y2="236" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.45"/>
+
+  <!-- Central grounded core -->
+  <circle cx="256" cy="236" r="16" fill="#FFFFFF"/>
+  <circle cx="256" cy="236" r="8.5" fill="#1B365D"/>
+  <circle cx="261.5" cy="230.5" r="3" fill="#BAE6FD"/>
+
+  <!-- 5-Level Pipeline Nodes anchored along lower arc (Data -> Module -> Token -> Model -> Response) -->
+  <path d="M 128 398 Q 256 448 384 398" fill="none" stroke="#93C5FD" stroke-width="3.6" stroke-opacity="0.5" stroke-linecap="round"/>
+  <!-- Node 1: Data (Amber) -->
+  <circle cx="128" cy="398" r="14" fill="#132847" stroke="#E68A3E" stroke-width="4.2"/>
+  <circle cx="128" cy="398" r="5.5" fill="#E68A3E"/>
+  <!-- Node 2: Module (Warm Gold) -->
+  <circle cx="189" cy="418" r="14" fill="#132847" stroke="#F5B041" stroke-width="4.2"/>
+  <circle cx="189" cy="418" r="5.5" fill="#F5B041"/>
+  <!-- Node 3: Token (Teal - center highlight) -->
+  <circle cx="256" cy="426" r="16" fill="#132847" stroke="#5FA3A8" stroke-width="4.6"/>
+  <circle cx="256" cy="426" r="6.5" fill="#5FA3A8"/>
+  <!-- Node 4: Model (Survey Blue) -->
+  <circle cx="323" cy="418" r="14" fill="#132847" stroke="#60A5FA" stroke-width="4.2"/>
+  <circle cx="323" cy="418" r="5.5" fill="#60A5FA"/>
+  <!-- Node 5: Response (Crisp Sky White) -->
+  <circle cx="384" cy="398" r="14" fill="#132847" stroke="#7DD3FC" stroke-width="4.2"/>
+  <circle cx="384" cy="398" r="5.5" fill="#E0F2FE"/>
+
+  </g>
+
+  <!-- Eyebrow bar + label -->
+  <line x1="344" y1="84" x2="394" y2="84" stroke="#E68A3E" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="410" y="90" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="700"
+        letter-spacing="2.2" fill="#93C5FD">PROCEEDINGS OF THE IEEE SURVEY COMPANION  ·  2018–2026</text>
+
+  <!-- Main Title -->
+  <text x="344" y="182" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="60" font-weight="800"
+        fill="#F8FAFC" letter-spacing="-0.8">Awesome Hallucinations in MLLMs</text>
+
+  <!-- Subtitle -->
+  <text x="344" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" font-weight="400"
+        fill="#CBD5E1">From Pipeline Taxonomy to Mitigation, Metrics, and Evaluation</text>
+
+  <!-- Subtle divider above pipeline strip -->
+  <line x1="344" y1="270" x2="1526" y2="270" stroke="#93C5FD" stroke-width="1.1" stroke-opacity="0.22"/>
+
+  <!-- 5-Level Pipeline Strip -->
+  <rect x="344" y="296" width="92" height="44" rx="22" fill="#2C2017" stroke="#E68A3E" stroke-width="1.9" stroke-opacity="0.92"/>
+  <circle cx="362" cy="318.0" r="4.6" fill="#E68A3E"/>
+  <text x="401.0" y="323.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F1F5F9" text-anchor="middle">Data</text>
+  <line x1="441" y1="318.0" x2="453" y2="318.0" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="448,313.5 454,318.0 448,322.5" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="460" y="296" width="110" height="44" rx="22" fill="#2A2319" stroke="#F5B041" stroke-width="1.9" stroke-opacity="0.92"/>
+  <circle cx="478" cy="318.0" r="4.6" fill="#F5B041"/>
+  <text x="526.0" y="323.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F1F5F9" text-anchor="middle">Module</text>
+  <line x1="575" y1="318.0" x2="587" y2="318.0" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="582,313.5 588,318.0 582,322.5" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="594" y="296" width="98" height="44" rx="22" fill="#153238" stroke="#5FA3A8" stroke-width="1.9" stroke-opacity="0.92"/>
+  <circle cx="612" cy="318.0" r="4.6" fill="#5FA3A8"/>
+  <text x="654.0" y="323.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F1F5F9" text-anchor="middle">Token</text>
+  <line x1="697" y1="318.0" x2="709" y2="318.0" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="704,313.5 710,318.0 704,322.5" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="716" y="296" width="98" height="44" rx="22" fill="#182D4A" stroke="#60A5FA" stroke-width="1.9" stroke-opacity="0.92"/>
+  <circle cx="734" cy="318.0" r="4.6" fill="#60A5FA"/>
+  <text x="776.0" y="323.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F1F5F9" text-anchor="middle">Model</text>
+  <line x1="819" y1="318.0" x2="831" y2="318.0" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round"/>
+  <polyline points="826,313.5 832,318.0 826,322.5" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="838" y="296" width="130" height="44" rx="22" fill="#153348" stroke="#7DD3FC" stroke-width="1.9" stroke-opacity="0.92"/>
+  <circle cx="856" cy="318.0" r="4.6" fill="#7DD3FC"/>
+  <text x="914.0" y="323.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F1F5F9" text-anchor="middle">Response</text>
+
+  <!-- Right-side highlight badge -->
+  <rect x="1226" y="294" width="300" height="48" rx="24" fill="#183457" stroke="#E68A3E" stroke-width="2" stroke-opacity="0.95"/>
+  <circle cx="1264" cy="318" r="5.5" fill="#E68A3E"/>
+  <text x="1386" y="325" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700"
+        fill="#F8FAFC" text-anchor="middle">576+ Curated Papers</text>
+
+  <!-- Outer card border -->
+  <rect x="6" y="6" width="1588" height="408" rx="28" fill="none" stroke="#5FA3A8" stroke-width="1.8" stroke-opacity="0.38"/>
+</svg>

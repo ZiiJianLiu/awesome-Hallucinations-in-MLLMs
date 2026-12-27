@@ -1,0 +1,69 @@
+name: Submit Paper / Venue Update
+description: Suggest a new MLLM hallucination paper, benchmark, survey, or conference venue update.
+title: "[Paper] "
+labels: ["paper-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to **Awesome-Hallucinations-in-MLLMs**! Please fill out the details below so we can verify and add your entry promptly.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Submission Type
+      options:
+        - Mitigation Method
+        - Evaluation Benchmark / Metric
+        - Survey / Review
+        - Venue Update (e.g., arXiv -> Conference/Journal)
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Paper Title / Short Name
+      placeholder: "e.g., RLAIF-V: Open-Source AI Feedback Leads to Super GPT-4V Trustworthiness"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Paper URL (arXiv or Official Proceedings)
+      placeholder: "https://arxiv.org/abs/..."
+    validations:
+      required: true
+  - type: input
+    id: venue_date
+    attributes:
+      label: Venue & Initial arXiv Release Date
+      placeholder: "e.g., CVPR'25 / 2024.05.27"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Pipeline Level / Section
+      options:
+        - Data-Level (Training Corpus & Curation)
+        - Module-Level (Encoder & Projector)
+        - Token-Level (Attention, Features & Decoding)
+        - Model-Level (Architecture & Preference Alignment)
+        - Response-Level (Prompting, RAG & Post-hoc Verification)
+        - Benchmark / Metric
+        - Survey / Review
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: One-Sentence Summary (Methodology / Key Contribution)
+      placeholder: "Concise 1-sentence description matching README style."
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Official Code / Project Page (Optional)
+      placeholder: "https://github.com/..."
+    validations:
+      required: false

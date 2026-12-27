@@ -1,21 +1,25 @@
+<a id="top"></a>
+
 <div align="center">
 
-# 🌟 A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation
+<img src="./assets/hero_banner.png" width="100%" alt="Awesome Hallucinations in MLLMs Banner" />
 
-**Awesome-Hallucinations-in-MLLMs** · *A comprehensive, pipeline-oriented resource tracking causes, mitigations, metrics, benchmarks, and open problems*
+<br />
 
+[![Paper Explorer](https://img.shields.io/badge/Interactive-Paper%20Explorer-1B365D?style=flat-square&logo=githubpages&logoColor=white)](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/)
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Papers](https://img.shields.io/badge/Papers-576%2B-4673AC?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs)
 [![Updated](https://img.shields.io/badge/Updated-Dec%202026-E68A3E?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/commits/main)
-[![License: MIT](https://img.shields.io/badge/License-MIT-5FA3A8?style=flat-square)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-5FA3A8?style=flat-square)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/pulls)
 
-**[🔥 News](#-news--updates)** · **[🧭 Learning Roadmap](#-quick-start-learning-roadmap)** · **[📊 Statistics](#-publication-statistics)** · **[🔍 Taxonomy](#-hallucination-types--attribution)** · **[🧠 Causes](#-pipeline-causes-of-hallucination)** · **[🛡️ Mitigation](#️-hallucination-mitigation)** · **[🎯 Benchmarks](#-evaluation-metrics--benchmarks)** · **[🔭 Open Problems](#-open-research-problems)**
+**[🔥 News](#-news--updates)** · **[🧭 Learning Roadmap](#-quick-start-learning-roadmap)** · **[📊 Statistics](#-publication-statistics)** · **[🔍 Taxonomy](#-hallucination-types--attribution)** · **[🧠 Causes](#-pipeline-causes-of-hallucination)** · **[🛡️ Mitigation](#️-hallucination-mitigation)** · **[🎯 Benchmarks](#-evaluation-metrics--benchmarks)** · **[🛠️ Codebases](#-popular-open-source-codebases--toolkits)** · **[🔭 Open Problems](#-open-research-problems)**
 
 </div>
 
 ---
 
+> [!NOTE]
 > **About this repository:** Companion resource for our survey *"A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation."* We organize **576 papers** (mitigation methods, benchmarks, and surveys) along a unified **5-level pipeline taxonomy**: **Data → Module → Token → Model → Response**, linking every hallucination cause to the mechanisms that address it and the metrics that evaluate it.
 
 ## 🔥 News & Updates
@@ -36,8 +40,9 @@
   - [Practical Selection & Effectiveness Cheat Sheet](#-practical-selection--effectiveness-cheat-sheet)
   - [Paper Lists (Collapsible)](#-mitigation-paper-lists)
 - [🎯 Evaluation Metrics & Benchmarks](#-evaluation-metrics--benchmarks)
+- [🛠️ Popular Open-Source Codebases & Toolkits](#-popular-open-source-codebases--toolkits)
 - [🔭 Open Research Problems](#-open-research-problems)
-- [📚 Surveys & Reviews](#-survey)
+- [📚 Surveys & Reviews](#-surveys--reviews)
 - [📝 Citation](#-citation)
 - [🤝 Contributing](#-contributing)
 
@@ -78,7 +83,10 @@ New to MLLM hallucinations? Follow this curated 4-stage reading path:
 | **2026** | 168 | 30 | 5 | **203** |
 | **Total** | **420** | **125** | **31** | **576** |
 
-> **Note:** Years denote the initial arXiv release (or conference acceptance year where no preprint date is listed). Counts reflect papers curated in this repository rather than field-wide research progress.
+> [!NOTE]
+> Years denote the initial arXiv release (or conference acceptance year where no preprint date is listed). Counts reflect papers curated in this repository rather than field-wide research progress.
+
+<p align="right"><a href="#top">⬆ Back to Top</a></p>
 
 ---
 
@@ -114,6 +122,8 @@ We follow the exact **data-flow order** of an MLLM pipeline, from training data 
 | **4. Model-Level** *(Architecture & Objective)* | Suboptimal Training Objective · Sampling Stochasticity | Next-token objectives reward plausibility over truth; decoding randomness selects unsupported low-probability tokens. |
 | **5. Response-Level** *(Context & Generation)* | Sycophancy · Contextual Inertia (Snowballing) | Models agree with false user premises; an early unsupported claim propagates and compounds across later tokens/turns. |
 
+<p align="right"><a href="#top">⬆ Back to Top</a></p>
+
 ---
 
 ## 🛡️ Hallucination Mitigation
@@ -128,6 +138,21 @@ We follow the exact **data-flow order** of an MLLM pipeline, from training data 
 
 ### ⚖️ Practical Selection & Effectiveness Cheat Sheet
 
+A 30-second guide to picking the right mitigation level for your constraints:
+
+```mermaid
+flowchart LR
+    Start["Goal: Reduce MLLM Hallucinations"] --> Q1{"Can retrain weights?"}
+    Q1 -->|Yes| Q2{"Curated preference feedback?"}
+    Q2 -->|Yes| M["Model-Level Alignment (RLAIF-V, OPA-DPO, RLHF-V)"]
+    Q2 -->|No| D["Data-Level Curation (HalluciDoctor, PerturboLLaVA)"]
+    Q1 -->|No| Q3{"Open-weight model access?"}
+    Q3 -->|No| R["Response-Level & Black-Box (Woodpecker, Prompting, VAP)"]
+    Q3 -->|Yes| Q4{"Fine visual detail lost pre-decoder?"}
+    Q4 -->|Yes| Mod["Module-Level Fusion (DINO-HEAL, TGIF, SHIELD)"]
+    Q4 -->|No| T["Token-Level Intervention (MemVR, PAI, ClearSight, KVSmooth)"]
+```
+
 Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV–V):
 
 | Scenario / Constraint | Recommended Level & Family | Key Evidence / Trade-off |
@@ -138,12 +163,16 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | **Fixed weights & latency-sensitive decoding** | **Token-Level Attention / Visual Retracing** *(e.g., MemVR, PAI, ClearSight, KVSmooth)* | **MemVR achieves `1.04×` greedy latency** (vs. ICD `1.08×`, VCD `2.20×`, OPERA `3.66×` in the same timing study [Zou et al.]); decoding effects can be protocol-sensitive. |
 | **Closed-source / API-only general models** | **Response-Level Prompting, RAG & Post-hoc Revision** *(e.g., Woodpecker, Structured Prompting)* + **Black-box Input Perturbation** *(VAP)* | Requires no model weights (note: LURE and ARA additionally require token probabilities). |
 
-> **Remember:** Always evaluate hallucination rate **jointly with recall/coverage, general capability (e.g., MMStar/MME), and added inference latency**—a model can lower hallucination simply by saying less.
+> [!IMPORTANT]
+> Always evaluate hallucination rate **jointly with recall/coverage, general capability (e.g., MMStar/MME), and added inference latency**—a model can lower hallucination simply by saying less.
 
 ### 🗂️ Mitigation Paper Lists
 
+> [!TIP]
+> Looking for a specific method, conference, or year? Try the **[Interactive Paper Explorer](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/)** for instant search and multi-facet filtering across all 576 papers.
+
 <details>
-<summary><h3>⚖️ Training, Alignment & Data Curation (101 papers)</h3></summary>
+<summary><strong>⚖️ Training, Alignment & Data Curation (101 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -252,7 +281,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 </details>
 
 <details>
-<summary><h3>🎛️ Decoding Strategies (88 papers)</h3></summary>
+<summary><strong>🎛️ Decoding Strategies (88 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -348,7 +377,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 </details>
 
 <details>
-<summary><h3>🧩 Attention, Feature & Architecture Intervention (135 papers)</h3></summary>
+<summary><strong>🧩 Attention, Feature & Architecture Intervention (135 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -491,7 +520,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 </details>
 
 <details>
-<summary><h3>💡 External Augmentation, Prompting & Verification (96 papers)</h3></summary>
+<summary><strong>💡 External Augmentation, Prompting & Verification (96 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -594,6 +623,8 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 
 </details>
 
+<p align="right"><a href="#top">⬆ Back to Top</a></p>
+
 ---
 
 ## 🎯 Evaluation Metrics & Benchmarks
@@ -612,7 +643,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 </p>
 
 <details>
-<summary><h3>📋 Comprehensive Benchmark List (125 benchmarks)</h3></summary>
+<summary><strong>📋 Comprehensive Benchmark List (125 benchmarks)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Benchmark | Pub | Date | Size | Task | Metric | Object | Attribute | Relation | Other / Focus | LLM Free | Human Ann. Free |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -622,11 +653,11 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [M-HalDetect](https://arxiv.org/pdf/2308.06394.pdf) | AAAI'24 | 2023.08 | 16,000 | Dis | Reward Score | ✅ | ✅ | ✅ | Fine-grained | ❌ | ❌ |
 | [CIEM](https://arxiv.org/pdf/2309.02301.pdf) | NeurIPS-W'23| 2023.09 | 40,367 | Dis | Acc/P/R/F1/Specificity | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
 | [MMHal-Bench](https://arxiv.org/pdf/2309.14525.pdf) | ACL'24 | 2023.09.25 | 96 | Gen | LLM Rating | ✅ | ❌ | ❌ | Model Bias | ❌ | ✅ |
-| [GAVIE](https://arxiv.org/pdf/2306.14565.pdf) | ICLR'24 | 2023.09.29 | 1,000 | Gen | LLM Rating | ✅ | ✅ | ✅ | Env/Action/Comp | ❌ | ✅ |
+| [GAVIE](https://arxiv.org/pdf/2306.14565.pdf) | ICLR'24 | 2023.09.29 | 1,000 | Dis & Gen | LLM Rating | ✅ | ✅ | ✅ | Env/Action/Comp | ❌ | ✅ |
 | [NOPE](https://arxiv.org/pdf/2310.05338.pdf) | **ACL-W'24** | 2023.10.09 | 36,133 | Gen | Acc/METEOR | ✅ | ❌ | ❌ | Negative Pronoun | ❌ | ✅ |
 | [HaELM](https://arxiv.org/pdf/2308.15126.pdf) | arXiv'23 | 2023.10.10 | 25,000 | Gen | LLM Rating | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | [FAITHSCORE](https://arxiv.org/pdf/2311.01477.pdf) | **EMNLP-F'24** | 2023.11.02 | 2,000 | Gen | FaithScore | ✅ | ✅ | ✅ | Obj. Counting | ❌ | ❌ |
-| [Bingo](https://arxiv.org/pdf/2311.03287.pdf) | arXiv'23 | 2023.11.07 | 370 | Gen | Human Assessment | ❌ | ❌ | ❌ | Model Bias | ✅ | ❌ |
+| [Bingo](https://arxiv.org/pdf/2311.03287.pdf) | arXiv'23 | 2023.11.07 | 370 | Gen | Human Assessment | ✅ | ✅ | ✅ | Model Bias | ✅ | ❌ |
 | [AMBER](https://arxiv.org/pdf/2311.07397.pdf) | arXiv'23 | 2023.11.13 | 15,220 | Dis & Gen | AMBER Score | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
 | [RAH-Bench](https://arxiv.org/pdf/2311.16479.pdf) | arXiv'23 | 2023.11.27 | 3,000 | Dis | False Positive Rate | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
 | [HallusionBench](https://arxiv.org/pdf/2310.14566.pdf) | **CVPR'24** | 2023.11.28 | 1,129 | Dis | LLM Rating | ✅ | ✅ | ✅ | Visual Illusion | ✅ | ❌ |
@@ -665,7 +696,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [HaloQuest](https://arxiv.org/pdf/2407.15680) | ECCV'24 | 2024.07.22 | 7,748 | Gen | Acc | ✅ | ❌ | ❌ | Synthetic Images / VQA | ❌ | ❌ |
 | [MMINSTRUCT](https://arxiv.org/pdf/2407.15838) | arXiv'24 | 2024.07.22 | 973,000 | Gen | Acc | ✅ | ✅ | ✅ | Instruction Tuning | ❌ | ❌ |
 | [Hallu-PI](https://arxiv.org/pdf/2408.01355) | arXiv'24 | 2024.08.02 | 1,260 | Dis | Acc | ✅ | ✅ | ✅ | Perturbed Inputs | ❌ | ✅ |
-| [Reefknot](https://arxiv.org/pdf/2408.09429) | ACL'25 | 2024.08.18 | 21,880 | Dis & Gen | R-score | ❌ | ❌ | ✅ | Perceptive / Cognitive | ❌ | ✅ |
+| [Reefknot](https://arxiv.org/pdf/2408.09429) | ACL'25 | 2024.08.18 | 21,560 | Dis & Gen | R-score | ❌ | ❌ | ✅ | Perceptive / Cognitive | ❌ | ✅ |
 | [Pfram](https://arxiv.org/pdf/2409.01151) | arXiv'24 | 2024.09.02 | N/A | Dis | Pfram | ✅ | ❌ | ❌ | Alignment Method | ✅ | ✅ |
 | [ODE](https://arxiv.org/abs/2409.09318) | CVPR'25 | 2024.09.14 | 8,786 | Dis & Gen | AMBER/Acc | ✅ | ✅ | ❌ | Open-Set | ✅ | ❌ |
 | [LLSAVisionQA](https://arxiv.org/pdf/2409.09748) | arXiv'24 | 2024.09.15 | 4,989 | Gen | Acc | ❌ | ✅ | ❌ | Low-level Perception | ❌ | ❌ |
@@ -678,7 +709,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [MM-SY](https://arxiv.org/pdf/2410.11302) | arXiv'24 | 2024.10.15 | N/A | Dis | Sycophancy Rate | ✅ | ✅ | ✅ | Sycophancy Eval | ❌ | ✅ |
 | [Magnifier Prompt](https://arxiv.org/pdf/2410.11701) | arXiv'24 | 2024.10.15 | N/A | Gen | Acc | ✅ | ❌ | ❌ | Prompt Method | ✅ | ✅ |
 | [DeCo](https://arxiv.org/pdf/2410.11779) | **ICLR'25** | 2024.10.15 | N/A | Gen | Acc | ✅ | ❌ | ❌ | Decoding Method | ✅ | ✅ |
-| [CMM](https://arxiv.org/pdf/2410.12787) | **NeurIPS'25** | 2024.10.16 | 2,400 | Dis | PA/HR | ✅ | ✅ | ❌ | Modality Dominance | ❌ | ❌ |
+| [CMM](https://arxiv.org/pdf/2410.12787) | **NeurIPS'25** | 2024.10.16 | 2,400 | Dis | PA/HR | ✅ | ✅ | ✅ | Modality Dominance | ❌ | ❌ |
 | [Trust but Verify](https://arxiv.org/pdf/2410.13121) | arXiv'24 | 2024.10.17 | 10,500 | Gen | hscore/tscore | ✅ | ✅ | ❌ | In the Wild Eval | ❌ | ✅ |
 | [AVHBench](https://arxiv.org/abs/2410.18325) | **ICLR'25** | 2024.10.24 | 5,302 QAs / 1,106 captions | Dis & Gen | Acc/P/R/F1/METEOR/CIDEr | ✅ | ❌ | ❌ | Cross-Modal | ❌ | ❌ |
 | [Tri-HE](https://arxiv.org/pdf/2410.23114) | arXiv'24 | 2024.11.03 | 1,920 | Dis | Acc | ✅ | ❌ | ✅ | Triplet-Level Eval | ❌ | ❌ |
@@ -746,6 +777,31 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 
 *Legend: `Dis` = discriminative; `Gen` = generative. `LLM Free` and `Human Ann. Free` cover both benchmark construction and official scoring.*
 
+<p align="right"><a href="#top">⬆ Back to Top</a></p>
+
+---
+
+## 🛠️ Popular Open-Source Codebases & Toolkits
+
+Quick-access table of verified official repositories for evaluating and mitigating MLLM hallucinations:
+
+| Project | Role / Pipeline Level | Official Repository | Highlights |
+| :--- | :--- | :--- | :--- |
+| **lmms-eval** | Evaluation Harness | [EvolvingLMMs-Lab/lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval) | Unified MLLM evaluation suite supporting POPE, HallusionBench, MME, and more |
+| **VLMEvalKit** | Evaluation Harness | [open-compass/VLMEvalKit](https://github.com/open-compass/VLMEvalKit) | OpenCompass multimodal benchmark & model evaluation toolkit |
+| **CHAIR** | Metric (`Gen`) | [LisaAnne/Hallucination](https://github.com/LisaAnne/Hallucination) | Classic caption object hallucination metrics (`CHAIR_i`, `CHAIR_s`) |
+| **POPE** | Benchmark (`Dis`) | [RUCAIBox/POPE](https://github.com/RUCAIBox/POPE) | Standard polling-based object probing evaluation benchmark |
+| **AMBER** | Benchmark (`Dis & Gen`) | [junyangwang0410/AMBER](https://github.com/junyangwang0410/AMBER) | LLM-free discriminative + generative hallucination benchmark |
+| **HallusionBench** | Benchmark (`Dis`) | [tianyi-lab/HallusionBench](https://github.com/tianyi-lab/HallusionBench) | Visual illusion & entangled language-hallucination diagnostic suite |
+| **RLHF-V** | Model-Level Alignment | [RLHF-V/RLHF-V](https://github.com/RLHF-V/RLHF-V) | Segment-level human correctional preference alignment |
+| **RLAIF-V** | Model-Level Alignment | [RLHF-V/RLAIF-V](https://github.com/RLHF-V/RLAIF-V) | Open-source trustworthy MLLM feedback alignment |
+| **VCD** | Token-Level Decoding | [DAMO-NLP-SG/VCD](https://github.com/DAMO-NLP-SG/VCD) | Visual Contrastive Decoding baseline for training-free mitigation |
+| **OPERA** | Token-Level Decoding | [shikiw/OPERA](https://github.com/shikiw/OPERA) | Over-trust penalty & retrospection-allocation decoding |
+| **MemVR** | Token-Level Intervention | [1zhou-Wang/MemVR](https://github.com/1zhou-Wang/MemVR) | Low-overhead visual retracing intervention during decoding |
+| **Woodpecker** | Response-Level Revision | [BradyFU/Woodpecker](https://github.com/BradyFU/Woodpecker) | Training-free post-hoc visual verification & correction framework |
+
+<p align="right"><a href="#top">⬆ Back to Top</a></p>
+
 ---
 
 ## 🔭 Open Research Problems
@@ -760,9 +816,11 @@ Derived from the **attribution gap** recurring across the literature—a lower h
 | **4. Unified & Agentic Evaluation** | Do gains transfer across binary vs. free-form formats, and when do early visual errors persist across trajectories? | Shared claim sets scored in both formats; trajectory replays locating the first unsupported step and measuring recovery after reinspection. |
 | **5. Explainability** | Can mechanistic explanations *predict* which intervention will fix a hallucination on a held-out example? | Predicted intervention sites outperforming matched control sites on held-out errors and already-correct responses. |
 
+<p align="right"><a href="#top">⬆ Back to Top</a></p>
+
 ---
 
-## 📚 Survey
+## 📚 Surveys & Reviews
 
 ### I. Foundations and Comprehensive Surveys of Hallucination in LLMs
 1. [Survey of Hallucination in Natural Language Generation](https://arxiv.org/pdf/2202.03629.pdf) (2022.02.07)
@@ -785,7 +843,7 @@ Derived from the **attribution gap** recurring across the literature—a lower h
 
 ### III. Hallucination Evaluation, Detection, and Benchmarks
 16. **[Benchmark Evaluations, Applications, and Challenges of Large Vision Language Models: A Survey](https://arxiv.org/pdf/2501.02189.pdf) (2025.01.04)**
-17. **[A Survey of Multimodal Hallucination Evaluation and Detection](https://arxiv.org/pdf/2507.19024.pdf) (**IJCV 2026**, arXiv 2025.07.25)**
+17. **[A Survey of Multimodal Hallucination Evaluation and Detection](https://arxiv.org/pdf/2507.19024.pdf)** (**IJCV 2026**, arXiv 2025.07.25)
 18. [Hallucination to Truth: A Review of Fact-Checking and Factuality Evaluation in Large Language Models](https://arxiv.org/pdf/2508.03860) (2025.08.05)
 
 ### IV. Hallucination Mitigation, RAG Augmentation, and Agents
@@ -805,6 +863,7 @@ Derived from the **attribution gap** recurring across the literature—a lower h
 30. [Trustworthiness Evaluation of Medical Vision-Language Models: A Scoping Review of Robustness, Grounding, Hallucination, and Uncertainty](https://doi.org/10.2196/preprints.102330) (2026.05.25)
 31. [Phantom References: Hallucinated Citations That Survive Peer Review at Top-Tier Conferences](https://arxiv.org/pdf/2607.00738) (2026.07.01)
 
+<p align="right"><a href="#top">⬆ Back to Top</a></p>
 
 ---
 
