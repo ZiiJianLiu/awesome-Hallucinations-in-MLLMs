@@ -13,7 +13,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-5FA3A8?style=flat-square)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/pulls)
 
-**[🔥 News](#-news--updates)** · **[🧭 Learning Roadmap](#-quick-start-learning-roadmap)** · **[📊 Statistics](#-publication-statistics)** · **[🔍 Taxonomy](#-hallucination-types--attribution)** · **[🧠 Causes](#-pipeline-causes-of-hallucination)** · **[🛡️ Mitigation](#️-hallucination-mitigation)** · **[🎯 Benchmarks](#-evaluation-metrics--benchmarks)** · **[🛠️ Codebases](#-popular-open-source-codebases--toolkits)** · **[🔭 Open Problems](#-open-research-problems)**
+**[🔥 News](#-news)** · **[🧭 Learning Roadmap](#-quick-start-learning-roadmap)** · **[📊 Statistics](#-publication-statistics)** · **[🔍 Taxonomy](#-hallucination-types--attribution)** · **[🧠 Causes](#-pipeline-causes-of-hallucination)** · **[🛡️ Mitigation](#️-hallucination-mitigation)** · **[🎯 Benchmarks](#-evaluation-metrics--benchmarks)** · **[🛠️ Codebases](#-popular-open-source-codebases--toolkits)** · **[🔭 Open Problems](#-open-research-problems)**
 
 </div>
 
@@ -22,11 +22,11 @@
 > [!NOTE]
 > **About this repository:** Companion resource for our survey *"A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation."* We organize **576 papers** (mitigation methods, benchmarks, and surveys) along a unified **5-level pipeline taxonomy**: **Data → Module → Token → Model → Response**, linking every hallucination cause to the mechanisms that address it and the metrics that evaluate it.
 
-## 🔥 News & Updates
+## 🔥 News
 
-- **`[2026.12]`** **Major Survey Sync & Visual Refresh:** Synced taxonomy, figures (Figs. 1–7), verified venues (`CVPR'25/26`, `ICCV'25`, `NeurIPS'25`, `ICML'25/26`, `AAAI'26`, `EMNLP'26`, `TMLR'26`), and core survey additions (`MIRAGE/Logos`, `Obliviate/POPEv2`, `MIHBench/DAB`, `OmniDPO`, `DINO-HEAL/VidHalluc`, `TGIF`, `SARE`, `MACD`, `AVHBench`, `Seeing is Believing`), plus **+44 verified Aug–Dec 2026 papers**! Added Learning Roadmap, Effectiveness Cheat Sheet, Metrics Reference, and Open Problems.
-- **`[2026.07]`** Expanded repository collection past 500 papers covering early-to-mid 2026 arXiv & conference works.
-- **`[2026.03]`** Archived snapshot [`dd00f36c`](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/tree/dd00f36cd5528e5e6fc3aa31e15149a16e840fc9) preserved permanently for full reproducibility of Fig. 1 in the paper.
+- **`[2026.12]`** Updated the collection to **576 curated papers** (2018–2026) and launched the [Interactive Paper Explorer](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/).
+- **`[2026.07]`** Expanded the collection past **500 papers** across mitigation methods, benchmarks, and surveys.
+- **`[2026.03]`** Initial public release of **Awesome-Hallucinations-in-MLLMs**.
 
 ---
 
@@ -71,7 +71,7 @@ New to MLLM hallucinations? Follow this curated 4-stage reading path:
   <img src="./method_tree.png" width="92%" alt="Representative Mitigation Methods Timeline (2023-2026)" />
 </p>
 
-*Collection counts computed directly from the tables below (updated December 27, 2026). The historical paper-only chart for 2023–2025 is also kept in [`paper_number.png`](./paper_number.png) / [`Hallucination_Research_Trends.pdf`](./Hallucination_Research_Trends.pdf).*
+*Summary of curated papers by publication year (last updated December 2026).*
 
 | Year | Mitigation Methods | Evaluation Benchmarks | Surveys & Reviews | **Total Papers** |
 | :---: | :---: | :---: | :---: | :---: |
@@ -783,7 +783,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 
 ## 🛠️ Popular Open-Source Codebases & Toolkits
 
-Quick-access table of verified official repositories for evaluating and mitigating MLLM hallucinations:
+Selected official repositories for evaluating and mitigating MLLM hallucinations:
 
 | Project | Role / Pipeline Level | Official Repository | Highlights |
 | :--- | :--- | :--- | :--- |
@@ -869,7 +869,7 @@ Derived from the **attribution gap** recurring across the literature—a lower h
 
 ## 📝 Citation
 
-If you find this survey or repository helpful for your research, please consider citing our work *(BibTeX details to be updated upon camera-ready publication)*:
+If you find this survey or repository useful in your research, please consider citing:
 
 ```bibtex
 @article{liu2026survey_mllm_hallucination,
