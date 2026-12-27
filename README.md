@@ -9,7 +9,6 @@
 [![Updated](https://img.shields.io/badge/Updated-Dec%202026-E68A3E?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/commits/main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5FA3A8?style=flat-square)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/pulls)
-[![GitHub Stars](https://img.shields.io/github/stars/ZiiJianLiu/awesome-Hallucinations-in-MLLMs?style=flat-square&color=f5b041)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/stargazers)
 
 **[🔥 News](#-news--updates)** · **[🧭 Learning Roadmap](#-quick-start-learning-roadmap)** · **[📊 Statistics](#-publication-statistics)** · **[🔍 Taxonomy](#-hallucination-types--attribution)** · **[🧠 Causes](#-pipeline-causes-of-hallucination)** · **[🛡️ Mitigation](#️-hallucination-mitigation)** · **[🎯 Benchmarks](#-evaluation-metrics--benchmarks)** · **[🔭 Open Problems](#-open-research-problems)**
 
@@ -41,7 +40,6 @@
 - [📚 Surveys & Reviews](#-survey)
 - [📝 Citation](#-citation)
 - [🤝 Contributing](#-contributing)
-- [⭐ Star History](#-star-history)
 
 ---
 
@@ -810,8 +808,6 @@ Derived from the **attribution gap** recurring across the literature—a lower h
 
 ---
 
----
-
 ## 📝 Citation
 
 If you find this survey or repository helpful for your research, please consider citing our work *(BibTeX details to be updated upon camera-ready publication)*:
@@ -834,11 +830,3 @@ Contributions are warmly welcome! As MLLM hallucination research moves rapidly, 
 1. Format entries to match the existing collapsible tables (markdown links to arXiv or official proceedings).
 2. Keep each methodology description concise (**1 sentence**).
 3. Use the **initial arXiv submission date** (or conference acceptance date if no preprint exists) for sorting.
-
----
-
-## ⭐ Star History
-
-<a href="https://star-history.com/#ZiiJianLiu/awesome-Hallucinations-in-MLLMs&Date">
-  <img src="https://api.star-history.com/svg?repos=ZiiJianLiu/awesome-Hallucinations-in-MLLMs&type=Date" width="80%" alt="Star History Chart" />
-</a>
