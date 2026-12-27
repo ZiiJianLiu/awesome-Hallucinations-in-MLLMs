@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+title: "A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation"
+message: "If you find this survey or repository useful in your research, please cite it using the metadata below."
+type: dataset
+authors:
+  - given-names: Zijian
+    family-names: Liu
+  - given-names: Chu
+    family-names: Wu
+  - given-names: Junxian
+    family-names: Duan
+  - given-names: Caifeng
+    family-names: Shan
+  - given-names: Ming-Hsuan
+    family-names: Yang
+  - given-names: Chaoyou
+    family-names: Fu
+  - given-names: Ran
+    family-names: He
+repository-code: "https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs"
+url: "https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/"
+license: MIT
+keywords:
+  - multimodal-large-language-models
+  - hallucination
+  - survey
+  - hallucination-mitigation
+  - benchmarks
+  - vision-language-models
+preferred-citation:
+  type: article
+  title: "A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation"
+  authors:
+    - given-names: Zijian
+      family-names: Liu
+    - given-names: Chu
+      family-names: Wu
+    - given-names: Junxian
+      family-names: Duan
+    - given-names: Caifeng
+      family-names: Shan
+    - given-names: Ming-Hsuan
+      family-names: Yang
+    - given-names: Chaoyou
+      family-names: Fu
+    - given-names: Ran
+      family-names: He
+  year: 2026
+  notes: "Under Review"

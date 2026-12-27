@@ -190,8 +190,54 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .chip-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-right: 4px;
+    }
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: var(--blue); color: var(--blue); }
+    .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .export-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mini-btn:hover { border-color: var(--blue); color: var(--blue); }
     .search-input {
       flex: 1 1 280px;
       padding: 10px 14px;
@@ -467,6 +513,19 @@
       <div class="search-row">
         <input id="searchInput" class="search-input" type="search" placeholder="Search by title, method, metric, venue, or keyword (e.g., RLAIF-V, POPE, CVPR, video, decoding)..." />
       </div>
+      <div class="quick-chips" id="quickChips" aria-label="Quick filters">
+        <span class="chip-label">Quick:</span>
+        <button class="chip" data-q="CVPR'26" type="button">CVPR'26</button>
+        <button class="chip" data-q="ICLR'26" type="button">ICLR'26</button>
+        <button class="chip" data-q="ICML'26" type="button">ICML'26</button>
+        <button class="chip" data-q="ACL'26" type="button">ACL'26</button>
+        <button class="chip" data-q="ACMMM'26" type="button">ACMMM'26</button>
+        <button class="chip" data-q="video" type="button">Video</button>
+        <button class="chip" data-q="audio" type="button">Audio</button>
+        <button class="chip" data-q="omni" type="button">Omni</button>
+        <button class="chip" data-q="medical" type="button">Medical</button>
+        <button class="chip" data-q="reasoning" type="button">Reasoning</button>
+      </div>
       <div class="filters-row">
         <select id="categoryFilter" aria-label="Filter by category">
           <option value="All">All Categories</option>
@@ -497,7 +556,12 @@
 
     <div class="status-bar">
       <span id="resultCount">Loading papers...</span>
-      <span id="updatedDate"></span>
+      <div class="export-actions">
+        <button id="exportCsvBtn" class="mini-btn" type="button">Export CSV</button>
+        <button id="exportBibBtn" class="mini-btn" type="button">Export BibTeX</button>
+        <button id="shareLinkBtn" class="mini-btn" type="button">Copy Share Link</button>
+        <span id="updatedDate"></span>
+      </div>
     </div>
 
     <section id="grid" class="grid" aria-live="polite"></section>
@@ -577,6 +641,67 @@
       });
     }
 
+    function syncUrlParams() {
+      const p = new URLSearchParams();
+      const q = $("searchInput").value.trim();
+      const cat = $("categoryFilter").value;
+      const sub = $("subcatFilter").value;
+      const yr = $("yearFilter").value;
+      const vf = $("venueFilter").value;
+      const sort = $("sortFilter").value;
+      if (q) p.set("q", q);
+      if (cat !== "All") p.set("cat", cat);
+      if (sub !== "All") p.set("sub", sub);
+      if (yr !== "All") p.set("year", yr);
+      if (vf !== "All") p.set("venue", vf);
+      if (sort !== "newest") p.set("sort", sort);
+      const qs = p.toString();
+      history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+    }
+
+    function syncQuickChips() {
+      const cur = $("searchInput").value.trim().toLowerCase();
+      document.querySelectorAll("#quickChips .chip").forEach((btn) => {
+        btn.classList.toggle("active", cur === btn.dataset.q.toLowerCase());
+      });
+    }
+
+    function loadUrlParams() {
+      const p = new URLSearchParams(location.search);
+      if (p.get("q")) $("searchInput").value = p.get("q");
+      if (p.get("cat") && Array.from($("categoryFilter").options).some((o) => o.value === p.get("cat"))) {
+        $("categoryFilter").value = p.get("cat");
+      }
+      populateSubcats();
+      if (p.get("sub") && Array.from($("subcatFilter").options).some((o) => o.value === p.get("sub"))) {
+        $("subcatFilter").value = p.get("sub");
+      }
+      if (p.get("year") && Array.from($("yearFilter").options).some((o) => o.value === p.get("year"))) {
+        $("yearFilter").value = p.get("year");
+      }
+      if (p.get("venue") && Array.from($("venueFilter").options).some((o) => o.value === p.get("venue"))) {
+        $("venueFilter").value = p.get("venue");
+      }
+      if (p.get("sort") && Array.from($("sortFilter").options).some((o) => o.value === p.get("sort"))) {
+        $("sortFilter").value = p.get("sort");
+      }
+    }
+
+    function downloadFile(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+    }
+
+    function csvCell(v) {
+      const s = String(v ?? "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
     function applyFilters() {
       const q = $("searchInput").value.trim().toLowerCase();
       const cat = $("categoryFilter").value;
@@ -586,6 +711,8 @@
       const sort = $("sortFilter").value;
 
       syncKpiActive(cat);
+      syncQuickChips();
+      syncUrlParams();
 
       filtered = allPapers.filter((p) => {
         if (cat !== "All" && p.category !== cat) return false;
@@ -670,6 +797,7 @@
 
       populateSubcats();
       populateYears();
+      loadUrlParams();
       applyFilters();
     }
 
@@ -698,6 +826,45 @@
       $("venueFilter").value = "All";
       $("sortFilter").value = "newest";
       applyFilters();
+    });
+
+    document.querySelectorAll("#quickChips .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.q;
+        $("searchInput").value = $("searchInput").value.trim().toLowerCase() === val.toLowerCase() ? "" : val;
+        applyFilters();
+      });
+    });
+
+    $("exportCsvBtn").addEventListener("click", () => {
+      if (!filtered.length) return showToast("No papers to export.");
+      const header = ["Title", "Category", "Subcategory", "Venue", "Year", "Date", "Task", "Metric", "URL", "Summary"].join(",");
+      const rows = filtered.map((p) =>
+        [p.title, p.category, p.subcategory, p.venue, p.year, p.date, p.task, p.metric, p.url, p.summary].map(csvCell).join(",")
+      );
+      downloadFile(`mllm-hallucination-papers-${filtered.length}.csv`, "\uFEFF" + [header, ...rows].join("\n"), "text/csv;charset=utf-8");
+      showToast(`Exported ${filtered.length} papers to CSV`);
+    });
+
+    $("exportBibBtn").addEventListener("click", () => {
+      if (!filtered.length) return showToast("No papers to export.");
+      const entries = filtered.map((p, idx) => {
+        const slug = String(p.title).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 28) || `paper_${idx + 1}`;
+        const key = `${slug}_${p.year}_${p.id}`;
+        const vClean = String(p.venue || "arXiv").replace(/[{}]/g, "");
+        return `@misc{${key},\n  title={${String(p.title).replace(/[{}]/g, "")}},\n  year={${p.year}},\n  howpublished={${vClean}},\n  url={${p.url}}\n}`;
+      });
+      downloadFile(`mllm-hallucination-papers-${filtered.length}.bib`, entries.join("\n\n") + "\n", "text/plain;charset=utf-8");
+      showToast(`Exported ${filtered.length} BibTeX entries`);
+    });
+
+    $("shareLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        showToast("Share link copied!");
+      } catch {
+        showToast("Copy URL from address bar.");
+      }
     });
 
     $("loadMoreBtn").addEventListener("click", () => {

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "December 2026",
   "counts": {
     "total": 743,
     "causes": 43,
@@ -33,7 +33,7 @@
       "year": 2026,
       "date": "2026.01.01",
       "date_sort": "2026-01-01",
-      "summary": "Vision-Language Models excel in multi-modal tasks but often hallucinate objects or exhibit linguistic bias by over-repeating object names, especially in complex multi-object scenes.",
+      "summary": "Analyzes multi-object hallucination and object-name repetition bias in VLMs where language priors overwhelm visual attention, proposing attribution-guided detection.",
       "peer_reviewed": true,
       "task": "",
       "metric": ""
@@ -78,7 +78,7 @@
       "year": 2026,
       "date": "2026.06.01",
       "date_sort": "2026-06-01",
-      "summary": "Large vision–language models (LVLMs) are powerful, yet they remain unreliable due to object hallucinations.",
+      "summary": "Shows LVLMs often ignore images and rely on prior (\"prelim\") tokens when hallucinating, introducing a conditional mutual-information Prelim Attention Score for detection.",
       "peer_reviewed": true,
       "task": "",
       "metric": ""
@@ -123,7 +123,7 @@
       "year": 2026,
       "date": "2026.06.01",
       "date_sort": "2026-06-01",
-      "summary": "Large Vision-Language Models (LVLMs) often suffer from object hallucination, generating objects that are absent from the image.",
+      "summary": "Finds real and hallucinated objects receive equally strong mid-to-late visual attention and applies logit-lens decoding over visual attention to detect and mitigate object hallucination.",
       "peer_reviewed": true,
       "task": "",
       "metric": ""
@@ -153,7 +153,7 @@
       "year": 2026,
       "date": "2026.06.01",
       "date_sort": "2026-06-01",
-      "summary": "Vision Language models (VLMs) often hallucinate nonexistent objects.",
+      "summary": "Traces confounder propagation across intermediate layers in VLMs, showing that final-layer attention/entropy detectors miss hallucinations rooted in intermediate reasoning steps.",
       "peer_reviewed": true,
       "task": "",
       "metric": ""
@@ -6633,7 +6633,7 @@
       "year": 2026,
       "date": "2026.09.29",
       "date_sort": "2026-09-29",
-      "summary": "Attention / Feature: Audio-visual large language models (AVLLMs) have made remarkable progress in multimodal understanding and reasoning through interactions among visual, auditory, and linguistic information.",
+      "summary": "Relay Steering: Identifies source-confused grounding hallucination in Audio-Visual LLMs and applies source-conditioned relay steering to suppress interference from unused modalities.",
       "peer_reviewed": false,
       "task": "",
       "metric": ""
@@ -6700,6 +6700,21 @@
     },
     {
       "id": 447,
+      "title": "Omni-Woodpecker",
+      "url": "https://arxiv.org/abs/2610.27103",
+      "category": "Mitigation",
+      "subcategory": "Attention & Architecture",
+      "venue": "arXiv'26",
+      "year": 2026,
+      "date": "2026.10.19",
+      "date_sort": "2026-10-19",
+      "summary": "Evidence-Prior Rebalancing: Training-free conflict diagnosis, orthogonal hidden-state decomposition, and representation rebalancing for cross-modal hallucination correction in Omni LLMs.",
+      "peer_reviewed": false,
+      "task": "",
+      "metric": ""
+    },
+    {
+      "id": 448,
       "title": "DreamRealm",
       "url": "https://arxiv.org/abs/2611.06433",
       "category": "Mitigation",
@@ -6714,7 +6729,7 @@
       "metric": ""
     },
     {
-      "id": 448,
+      "id": 449,
       "title": "SADI",
       "url": "https://doi.org/10.1145/3799682.3841021",
       "category": "Mitigation",
@@ -6729,7 +6744,7 @@
       "metric": ""
     },
     {
-      "id": 449,
+      "id": 450,
       "title": "VOPE",
       "url": "https://arxiv.org/abs/2511.13420",
       "category": "Mitigation",
@@ -6744,7 +6759,7 @@
       "metric": ""
     },
     {
-      "id": 450,
+      "id": 451,
       "title": "Geo3R",
       "url": "https://arxiv.org/abs/2607.21085",
       "category": "Mitigation",
@@ -6759,7 +6774,7 @@
       "metric": ""
     },
     {
-      "id": 451,
+      "id": 452,
       "title": "Mitigating Hallucinations in Large Vision-Language Models via Visual Consistency-Guided Intervention",
       "url": "https://doi.org/10.1145/3767308.3836340",
       "category": "Mitigation",
@@ -6774,7 +6789,7 @@
       "metric": ""
     },
     {
-      "id": 452,
+      "id": 453,
       "title": "Ensuring Semantic Convergence to Visual Evidence for Hallucination Mitigation in MLLMs",
       "url": "https://doi.org/10.1145/3767308.3836339",
       "category": "Mitigation",
@@ -6789,7 +6804,7 @@
       "metric": ""
     },
     {
-      "id": 453,
+      "id": 454,
       "title": "Beyond the Logits",
       "url": "https://doi.org/10.1145/3767308.3835945",
       "category": "Mitigation",
@@ -6804,7 +6819,7 @@
       "metric": ""
     },
     {
-      "id": 454,
+      "id": 455,
       "title": "Seeing Objects Is Not Enough: Mitigating Relation Hallucinations in Vision-Language Models",
       "url": "https://arxiv.org/abs/2612.05017",
       "category": "Mitigation",
@@ -6819,7 +6834,7 @@
       "metric": ""
     },
     {
-      "id": 455,
+      "id": 456,
       "title": "Modality-Decoupled Activation Steering for Hallucination Reduction in Audio-Visual Large Language Models",
       "url": "https://arxiv.org/abs/2612.10491",
       "category": "Mitigation",
@@ -6834,7 +6849,7 @@
       "metric": ""
     },
     {
-      "id": 456,
+      "id": 457,
       "title": "Say What You See",
       "url": "https://arxiv.org/abs/2612.07587",
       "category": "Mitigation",
@@ -6849,7 +6864,7 @@
       "metric": ""
     },
     {
-      "id": 457,
+      "id": 458,
       "title": "Mitigating Numerical Hallucinations in LVLMs via Counting-Sensitive Visual Enhancement",
       "url": "https://arxiv.org/abs/2612.16722",
       "category": "Mitigation",
@@ -6864,7 +6879,7 @@
       "metric": ""
     },
     {
-      "id": 458,
+      "id": 459,
       "title": "FoRSE",
       "url": "https://arxiv.org/abs/2612.32055",
       "category": "Mitigation",
@@ -6879,7 +6894,7 @@
       "metric": ""
     },
     {
-      "id": 459,
+      "id": 460,
       "title": "LURE",
       "url": "https://arxiv.org/pdf/2310.00754.pdf",
       "category": "Mitigation",
@@ -6894,7 +6909,7 @@
       "metric": ""
     },
     {
-      "id": 460,
+      "id": 461,
       "title": "Woodpecker",
       "url": "https://arxiv.org/abs/2310.16045",
       "category": "Mitigation",
@@ -6909,7 +6924,7 @@
       "metric": ""
     },
     {
-      "id": 461,
+      "id": 462,
       "title": "Enhancing Multimodal Large Language Models with Vision Detection Models",
       "url": "https://arxiv.org/pdf/2401.17981.pdf",
       "category": "Mitigation",
@@ -6924,7 +6939,7 @@
       "metric": ""
     },
     {
-      "id": 462,
+      "id": 463,
       "title": "SKIP \\N",
       "url": "https://arxiv.org/pdf/2402.01345.pdf",
       "category": "Mitigation",
@@ -6939,7 +6954,7 @@
       "metric": ""
     },
     {
-      "id": 463,
+      "id": 464,
       "title": "LogicCheckGPT",
       "url": "https://arxiv.org/pdf/2402.11622.pdf",
       "category": "Mitigation",
@@ -6954,7 +6969,7 @@
       "metric": ""
     },
     {
-      "id": 464,
+      "id": 465,
       "title": "Evaluating and Mitigating Number Hallucinations",
       "url": "https://arxiv.org/pdf/2403.01373.pdf",
       "category": "Mitigation",
@@ -6969,7 +6984,7 @@
       "metric": ""
     },
     {
-      "id": 465,
+      "id": 466,
       "title": "DVP",
       "url": "https://arxiv.org/pdf/2403.13513.pdf",
       "category": "Mitigation",
@@ -6984,7 +6999,7 @@
       "metric": ""
     },
     {
-      "id": 466,
+      "id": 467,
       "title": "Pensieve (RCD)",
       "url": "https://arxiv.org/pdf/2403.14401.pdf",
       "category": "Mitigation",
@@ -6999,7 +7014,7 @@
       "metric": ""
     },
     {
-      "id": 467,
+      "id": 468,
       "title": "ESREAL",
       "url": "https://arxiv.org/pdf/2403.16167.pdf",
       "category": "Mitigation",
@@ -7014,7 +7029,7 @@
       "metric": ""
     },
     {
-      "id": 468,
+      "id": 469,
       "title": "TVP",
       "url": "https://arxiv.org/pdf/2404.11207",
       "category": "Mitigation",
@@ -7029,7 +7044,7 @@
       "metric": ""
     },
     {
-      "id": 469,
+      "id": 470,
       "title": "Visual Fact Checker",
       "url": "https://arxiv.org/pdf/2404.19752",
       "category": "Mitigation",
@@ -7044,7 +7059,7 @@
       "metric": ""
     },
     {
-      "id": 470,
+      "id": 471,
       "title": "VDGD",
       "url": "https://arxiv.org/pdf/2405.15683",
       "category": "Mitigation",
@@ -7059,7 +7074,7 @@
       "metric": ""
     },
     {
-      "id": 471,
+      "id": 472,
       "title": "RITUAL",
       "url": "https://arxiv.org/pdf/2405.17821",
       "category": "Mitigation",
@@ -7074,7 +7089,7 @@
       "metric": ""
     },
     {
-      "id": 472,
+      "id": 473,
       "title": "NoiseBoost",
       "url": "https://arxiv.org/pdf/2405.20081",
       "category": "Mitigation",
@@ -7089,7 +7104,7 @@
       "metric": ""
     },
     {
-      "id": 473,
+      "id": 474,
       "title": "DBD",
       "url": "https://arxiv.org/pdf/2406.12663",
       "category": "Mitigation",
@@ -7104,7 +7119,7 @@
       "metric": ""
     },
     {
-      "id": 474,
+      "id": 475,
       "title": "ARA",
       "url": "https://arxiv.org/pdf/2408.00555",
       "category": "Mitigation",
@@ -7119,7 +7134,7 @@
       "metric": ""
     },
     {
-      "id": 475,
+      "id": 476,
       "title": "Detect-then-Calibrate",
       "url": "https://arxiv.org/pdf/2408.09429",
       "category": "Mitigation",
@@ -7134,7 +7149,7 @@
       "metric": ""
     },
     {
-      "id": 476,
+      "id": 477,
       "title": "Look, Compare, Decide",
       "url": "https://arxiv.org/pdf/2408.17150",
       "category": "Mitigation",
@@ -7149,7 +7164,7 @@
       "metric": ""
     },
     {
-      "id": 477,
+      "id": 478,
       "title": "PACU",
       "url": "https://arxiv.org/pdf/2409.14484",
       "category": "Mitigation",
@@ -7164,7 +7179,7 @@
       "metric": ""
     },
     {
-      "id": 478,
+      "id": 479,
       "title": "Dentist",
       "url": "https://arxiv.org/pdf/2409.16494",
       "category": "Mitigation",
@@ -7179,7 +7194,7 @@
       "metric": ""
     },
     {
-      "id": 479,
+      "id": 480,
       "title": "MemVR",
       "url": "https://arxiv.org/pdf/2410.03577",
       "category": "Mitigation",
@@ -7194,7 +7209,7 @@
       "metric": ""
     },
     {
-      "id": 480,
+      "id": 481,
       "title": "VHExpansion",
       "url": "https://arxiv.org/pdf/2410.11242",
       "category": "Mitigation",
@@ -7209,7 +7224,7 @@
       "metric": ""
     },
     {
-      "id": 481,
+      "id": 482,
       "title": "Thinking Before Looking",
       "url": "https://arxiv.org/pdf/2411.12591",
       "category": "Mitigation",
@@ -7224,7 +7239,7 @@
       "metric": ""
     },
     {
-      "id": 482,
+      "id": 483,
       "title": "TPO: A Topic-level Self-Correctional Approach",
       "url": "https://arxiv.org/pdf/2411.17265",
       "category": "Mitigation",
@@ -7239,7 +7254,7 @@
       "metric": ""
     },
     {
-      "id": 483,
+      "id": 484,
       "title": "VisVM",
       "url": "https://arxiv.org/pdf/2412.03704",
       "category": "Mitigation",
@@ -7254,7 +7269,7 @@
       "metric": ""
     },
     {
-      "id": 484,
+      "id": 485,
       "title": "DEHALL",
       "url": "https://arxiv.org/pdf/2412.11124",
       "category": "Mitigation",
@@ -7269,7 +7284,7 @@
       "metric": ""
     },
     {
-      "id": 485,
+      "id": 486,
       "title": "Toward Robust Hyper-Detailed Image Captioning",
       "url": "https://arxiv.org/pdf/2412.15484",
       "category": "Mitigation",
@@ -7284,7 +7299,7 @@
       "metric": ""
     },
     {
-      "id": 486,
+      "id": 487,
       "title": "EAGLE",
       "url": "https://arxiv.org/pdf/2501.02699",
       "category": "Mitigation",
@@ -7299,7 +7314,7 @@
       "metric": ""
     },
     {
-      "id": 487,
+      "id": 488,
       "title": "Socratic Questioning",
       "url": "https://arxiv.org/pdf/2501.02964",
       "category": "Mitigation",
@@ -7314,7 +7329,7 @@
       "metric": ""
     },
     {
-      "id": 488,
+      "id": 489,
       "title": "MIAVLM",
       "url": "https://arxiv.org/pdf/2501.10011",
       "category": "Mitigation",
@@ -7329,7 +7344,7 @@
       "metric": ""
     },
     {
-      "id": 489,
+      "id": 490,
       "title": "Poison as Cure",
       "url": "https://arxiv.org/pdf/2501.19164",
       "category": "Mitigation",
@@ -7344,7 +7359,7 @@
       "metric": ""
     },
     {
-      "id": 490,
+      "id": 491,
       "title": "CAP",
       "url": "https://arxiv.org/pdf/2502.08317",
       "category": "Mitigation",
@@ -7359,7 +7374,7 @@
       "metric": ""
     },
     {
-      "id": 491,
+      "id": 492,
       "title": "API Cutoff",
       "url": "https://arxiv.org/pdf/2502.15389",
       "category": "Mitigation",
@@ -7374,7 +7389,7 @@
       "metric": ""
     },
     {
-      "id": 492,
+      "id": 493,
       "title": "Treble Counterfactual VLMs",
       "url": "https://arxiv.org/pdf/2503.06169",
       "category": "Mitigation",
@@ -7389,7 +7404,7 @@
       "metric": ""
     },
     {
-      "id": 493,
+      "id": 494,
       "title": "MFP",
       "url": "https://arxiv.org/pdf/2503.14895",
       "category": "Mitigation",
@@ -7404,7 +7419,7 @@
       "metric": ""
     },
     {
-      "id": 494,
+      "id": 495,
       "title": "Generate, but Verify",
       "url": "https://arxiv.org/pdf/2504.13169",
       "category": "Mitigation",
@@ -7419,7 +7434,7 @@
       "metric": ""
     },
     {
-      "id": 495,
+      "id": 496,
       "title": "Hydra",
       "url": "https://arxiv.org/pdf/2504.14395",
       "category": "Mitigation",
@@ -7434,7 +7449,7 @@
       "metric": ""
     },
     {
-      "id": 496,
+      "id": 497,
       "title": "BBVPE",
       "url": "https://arxiv.org/pdf/2504.21559",
       "category": "Mitigation",
@@ -7449,7 +7464,7 @@
       "metric": ""
     },
     {
-      "id": 497,
+      "id": 498,
       "title": "EVRB",
       "url": "https://arxiv.org/pdf/2505.19498",
       "category": "Mitigation",
@@ -7464,7 +7479,7 @@
       "metric": ""
     },
     {
-      "id": 498,
+      "id": 499,
       "title": "When Semantics Mislead Vision",
       "url": "https://arxiv.org/pdf/2506.05551",
       "category": "Mitigation",
@@ -7479,7 +7494,7 @@
       "metric": ""
     },
     {
-      "id": 499,
+      "id": 500,
       "title": "LPS",
       "url": "https://arxiv.org/pdf/2506.06729",
       "category": "Mitigation",
@@ -7494,7 +7509,7 @@
       "metric": ""
     },
     {
-      "id": 500,
+      "id": 501,
       "title": "PostAlign",
       "url": "https://arxiv.org/pdf/2506.17901",
       "category": "Mitigation",
@@ -7509,7 +7524,7 @@
       "metric": ""
     },
     {
-      "id": 501,
+      "id": 502,
       "title": "ReCo",
       "url": "https://arxiv.org/pdf/2506.22636",
       "category": "Mitigation",
@@ -7524,7 +7539,7 @@
       "metric": ""
     },
     {
-      "id": 502,
+      "id": 503,
       "title": "Preemptive Hallucination Reduction",
       "url": "https://arxiv.org/pdf/2506.22636",
       "category": "Mitigation",
@@ -7539,7 +7554,7 @@
       "metric": ""
     },
     {
-      "id": 503,
+      "id": 504,
       "title": "SENTINEL",
       "url": "https://arxiv.org/pdf/2507.12455",
       "category": "Mitigation",
@@ -7554,7 +7569,7 @@
       "metric": ""
     },
     {
-      "id": 504,
+      "id": 505,
       "title": "ViHallu",
       "url": "https://arxiv.org/pdf/2507.22003",
       "category": "Mitigation",
@@ -7569,7 +7584,7 @@
       "metric": ""
     },
     {
-      "id": 505,
+      "id": 506,
       "title": "Prompt-in-Image",
       "url": "https://arxiv.org/pdf/2508.01678",
       "category": "Mitigation",
@@ -7584,7 +7599,7 @@
       "metric": ""
     },
     {
-      "id": 506,
+      "id": 507,
       "title": "SAVER",
       "url": "https://arxiv.org/pdf/2508.03177",
       "category": "Mitigation",
@@ -7599,7 +7614,7 @@
       "metric": ""
     },
     {
-      "id": 507,
+      "id": 508,
       "title": "Hacking Hallucinations",
       "url": "https://arxiv.org/pdf/2508.04182",
       "category": "Mitigation",
@@ -7614,7 +7629,7 @@
       "metric": ""
     },
     {
-      "id": 508,
+      "id": 509,
       "title": "APASI",
       "url": "https://arxiv.org/pdf/2509.11287",
       "category": "Mitigation",
@@ -7629,7 +7644,7 @@
       "metric": ""
     },
     {
-      "id": 509,
+      "id": 510,
       "title": "Self-Consistency as a Free Lunch",
       "url": "https://arxiv.org/pdf/2509.23236",
       "category": "Mitigation",
@@ -7644,7 +7659,7 @@
       "metric": ""
     },
     {
-      "id": 510,
+      "id": 511,
       "title": "GACD",
       "url": "https://arxiv.org/pdf/2509.03113",
       "category": "Mitigation",
@@ -7659,7 +7674,7 @@
       "metric": ""
     },
     {
-      "id": 511,
+      "id": 512,
       "title": "ChainMPQ",
       "url": "https://arxiv.org/pdf/2510.06292v1",
       "category": "Mitigation",
@@ -7674,7 +7689,7 @@
       "metric": ""
     },
     {
-      "id": 512,
+      "id": 513,
       "title": "When Images Speak Louder",
       "url": "https://arxiv.org/pdf/2510.10466v1",
       "category": "Mitigation",
@@ -7689,7 +7704,7 @@
       "metric": ""
     },
     {
-      "id": 513,
+      "id": 514,
       "title": "Why LVLMs Are More Prone to Hallucinations in Longer Responses",
       "url": "https://arxiv.org/pdf/2510.20229v1",
       "category": "Mitigation",
@@ -7704,7 +7719,7 @@
       "metric": ""
     },
     {
-      "id": 514,
+      "id": 515,
       "title": "Capturing Gaze Shifts for Guidance",
       "url": "https://arxiv.org/pdf/2510.22067",
       "category": "Mitigation",
@@ -7719,7 +7734,7 @@
       "metric": ""
     },
     {
-      "id": 515,
+      "id": 516,
       "title": "Taming Object Hallucinations",
       "url": "https://arxiv.org/pdf/2511.09228v1",
       "category": "Mitigation",
@@ -7734,7 +7749,7 @@
       "metric": ""
     },
     {
-      "id": 516,
+      "id": 517,
       "title": "Hallucination Mitigation via Introspection",
       "url": "https://arxiv.org/pdf/2512.02981v1",
       "category": "Mitigation",
@@ -7749,7 +7764,7 @@
       "metric": ""
     },
     {
-      "id": 517,
+      "id": 518,
       "title": "CRoPS",
       "url": "https://arxiv.org/pdf/2601.00659v1",
       "category": "Mitigation",
@@ -7764,7 +7779,7 @@
       "metric": ""
     },
     {
-      "id": 518,
+      "id": 519,
       "title": "Ground What You See",
       "url": "https://arxiv.org/pdf/2601.06224",
       "category": "Mitigation",
@@ -7779,7 +7794,7 @@
       "metric": ""
     },
     {
-      "id": 519,
+      "id": 520,
       "title": "Hallucination Begins Where Saliency Drops",
       "url": "https://arxiv.org/pdf/2601.20279v1",
       "category": "Mitigation",
@@ -7794,7 +7809,7 @@
       "metric": ""
     },
     {
-      "id": 520,
+      "id": 521,
       "title": "Countering the Over-Reliance Trap",
       "url": "https://arxiv.org/pdf/2601.22451v1",
       "category": "Mitigation",
@@ -7809,7 +7824,7 @@
       "metric": ""
     },
     {
-      "id": 521,
+      "id": 522,
       "title": "See It, Say It, Sorted",
       "url": "https://arxiv.org/pdf/2602.21497",
       "category": "Mitigation",
@@ -7824,7 +7839,7 @@
       "metric": ""
     },
     {
-      "id": 522,
+      "id": 523,
       "title": "GroundCount",
       "url": "https://arxiv.org/pdf/2603.10978",
       "category": "Mitigation",
@@ -7839,7 +7854,7 @@
       "metric": ""
     },
     {
-      "id": 523,
+      "id": 524,
       "title": "V3Fusion",
       "url": "https://arxiv.org/pdf/2603.12669",
       "category": "Mitigation",
@@ -7854,7 +7869,7 @@
       "metric": ""
     },
     {
-      "id": 524,
+      "id": 525,
       "title": "Multi-Agent Undercover Gaming",
       "url": "https://doi.org/10.1609/aaai.v40i8.37613",
       "category": "Mitigation",
@@ -7869,7 +7884,7 @@
       "metric": ""
     },
     {
-      "id": 525,
+      "id": 526,
       "title": "Kestrel",
       "url": "https://arxiv.org/pdf/2603.16664",
       "category": "Mitigation",
@@ -7884,7 +7899,7 @@
       "metric": ""
     },
     {
-      "id": 526,
+      "id": 527,
       "title": "Look Twice",
       "url": "https://arxiv.org/pdf/2604.01280",
       "category": "Mitigation",
@@ -7899,7 +7914,7 @@
       "metric": ""
     },
     {
-      "id": 527,
+      "id": 528,
       "title": "Dialectic-Med",
       "url": "https://arxiv.org/pdf/2604.11258",
       "category": "Mitigation",
@@ -7914,7 +7929,7 @@
       "metric": ""
     },
     {
-      "id": 528,
+      "id": 529,
       "title": "R-CoV",
       "url": "https://arxiv.org/pdf/2604.20696",
       "category": "Mitigation",
@@ -7929,7 +7944,7 @@
       "metric": ""
     },
     {
-      "id": 529,
+      "id": 530,
       "title": "Multi-Agent Guidance",
       "url": "https://doi.org/10.1109/icassp55912.2026.11463505",
       "category": "Mitigation",
@@ -7944,7 +7959,7 @@
       "metric": ""
     },
     {
-      "id": 530,
+      "id": 531,
       "title": "TIGER",
       "url": "https://arxiv.org/pdf/2606.00232",
       "category": "Mitigation",
@@ -7959,7 +7974,7 @@
       "metric": ""
     },
     {
-      "id": 531,
+      "id": 532,
       "title": "Reliability-Aware Multimodal RAG",
       "url": "https://arxiv.org/pdf/2606.15782",
       "category": "Mitigation",
@@ -7974,7 +7989,7 @@
       "metric": ""
     },
     {
-      "id": 532,
+      "id": 533,
       "title": "BCEA",
       "url": "https://arxiv.org/pdf/2606.16667",
       "category": "Mitigation",
@@ -7989,7 +8004,7 @@
       "metric": ""
     },
     {
-      "id": 533,
+      "id": 534,
       "title": "CoEV",
       "url": "https://arxiv.org/pdf/2606.18609",
       "category": "Mitigation",
@@ -8004,7 +8019,7 @@
       "metric": ""
     },
     {
-      "id": 534,
+      "id": 535,
       "title": "CEBC",
       "url": "https://aclanthology.org/2026.acl-long.2142/",
       "category": "Mitigation",
@@ -8019,7 +8034,7 @@
       "metric": ""
     },
     {
-      "id": 535,
+      "id": 536,
       "title": "ESC",
       "url": "https://arxiv.org/pdf/2607.02089",
       "category": "Mitigation",
@@ -8034,7 +8049,7 @@
       "metric": ""
     },
     {
-      "id": 536,
+      "id": 537,
       "title": "Hallucination-Free GUI Grounding via...",
       "url": "https://arxiv.org/abs/2608.09654",
       "category": "Mitigation",
@@ -8049,7 +8064,7 @@
       "metric": ""
     },
     {
-      "id": 537,
+      "id": 538,
       "title": "When Visual Signals Mislead",
       "url": "https://arxiv.org/abs/2608.11024",
       "category": "Mitigation",
@@ -8064,7 +8079,7 @@
       "metric": ""
     },
     {
-      "id": 538,
+      "id": 539,
       "title": "Test-Time Hallucination Control in...",
       "url": "https://arxiv.org/abs/2608.11474",
       "category": "Mitigation",
@@ -8079,7 +8094,7 @@
       "metric": ""
     },
     {
-      "id": 539,
+      "id": 540,
       "title": "Your VLM Knows the...",
       "url": "https://arxiv.org/abs/2608.21819",
       "category": "Mitigation",
@@ -8094,7 +8109,7 @@
       "metric": ""
     },
     {
-      "id": 540,
+      "id": 541,
       "title": "Learning to Decode Against...",
       "url": "https://arxiv.org/abs/2602.00559",
       "category": "Mitigation",
@@ -8109,7 +8124,7 @@
       "metric": ""
     },
     {
-      "id": 541,
+      "id": 542,
       "title": "Instruction Lens Score",
       "url": "https://arxiv.org/abs/2605.12258",
       "category": "Mitigation",
@@ -8124,7 +8139,7 @@
       "metric": ""
     },
     {
-      "id": 542,
+      "id": 543,
       "title": "Learning from Fine-Grained Visual...",
       "url": "https://arxiv.org/abs/2605.31312",
       "category": "Mitigation",
@@ -8139,7 +8154,7 @@
       "metric": ""
     },
     {
-      "id": 543,
+      "id": 544,
       "title": "From Suppression to Repair",
       "url": "https://arxiv.org/abs/2610.11826",
       "category": "Mitigation",
@@ -8154,7 +8169,7 @@
       "metric": ""
     },
     {
-      "id": 544,
+      "id": 545,
       "title": "From Token Correction to...",
       "url": "https://arxiv.org/abs/2610.17706",
       "category": "Mitigation",
@@ -8169,7 +8184,7 @@
       "metric": ""
     },
     {
-      "id": 545,
+      "id": 546,
       "title": "Not Every Mention Is a Claim",
       "url": "https://arxiv.org/abs/2610.23610",
       "category": "Mitigation",
@@ -8184,7 +8199,7 @@
       "metric": ""
     },
     {
-      "id": 546,
+      "id": 547,
       "title": "Robustness of Internal Signals...",
       "url": "https://arxiv.org/abs/2610.27041",
       "category": "Mitigation",
@@ -8199,7 +8214,7 @@
       "metric": ""
     },
     {
-      "id": 547,
+      "id": 548,
       "title": "HALMES",
       "url": "https://arxiv.org/abs/2611.09957",
       "category": "Mitigation",
@@ -8214,7 +8229,7 @@
       "metric": ""
     },
     {
-      "id": 548,
+      "id": 549,
       "title": "CLOSE",
       "url": "https://arxiv.org/abs/2611.28589",
       "category": "Mitigation",
@@ -8229,7 +8244,7 @@
       "metric": ""
     },
     {
-      "id": 549,
+      "id": 550,
       "title": "SEAM",
       "url": "https://arxiv.org/abs/2611.34598",
       "category": "Mitigation",
@@ -8244,7 +8259,7 @@
       "metric": ""
     },
     {
-      "id": 550,
+      "id": 551,
       "title": "One Model, Two Failure Modes",
       "url": "https://arxiv.org/abs/2612.20803",
       "category": "Mitigation",
@@ -8259,7 +8274,7 @@
       "metric": ""
     },
     {
-      "id": 551,
+      "id": 552,
       "title": "When Seeing Overrides Hearing",
       "url": "https://arxiv.org/abs/2612.21914",
       "category": "Mitigation",
@@ -8274,7 +8289,7 @@
       "metric": ""
     },
     {
-      "id": 552,
+      "id": 553,
       "title": "CounterSign",
       "url": "https://arxiv.org/abs/2612.33263",
       "category": "Mitigation",
@@ -8289,7 +8304,7 @@
       "metric": ""
     },
     {
-      "id": 553,
+      "id": 554,
       "title": "Not Every ROI Is Reliable Evidence",
       "url": "https://arxiv.org/abs/2612.32899",
       "category": "Mitigation",
@@ -8304,7 +8319,7 @@
       "metric": ""
     },
     {
-      "id": 554,
+      "id": 555,
       "title": "Where Medical Responses First...",
       "url": "https://arxiv.org/abs/2612.34602",
       "category": "Mitigation",
@@ -8319,7 +8334,7 @@
       "metric": ""
     },
     {
-      "id": 555,
+      "id": 556,
       "title": "Risk-aware Selective Prompting for Hallucination Mitigation in Large Vision-Language Models",
       "url": "https://arxiv.org/abs/2605.28123",
       "category": "Mitigation",
@@ -8334,7 +8349,7 @@
       "metric": ""
     },
     {
-      "id": 556,
+      "id": 557,
       "title": "RelCheck",
       "url": "https://arxiv.org/abs/2609.27890",
       "category": "Mitigation",
@@ -8349,7 +8364,7 @@
       "metric": ""
     },
     {
-      "id": 557,
+      "id": 558,
       "title": "Semantic-Spatial Agreement Verification for Mitigating Object Hallucination in Multimodal Large Language Models",
       "url": "https://arxiv.org/abs/2609.17269",
       "category": "Mitigation",
@@ -8364,7 +8379,7 @@
       "metric": ""
     },
     {
-      "id": 558,
+      "id": 559,
       "title": "TAVR-VLM",
       "url": "https://arxiv.org/abs/2606.26874",
       "category": "Mitigation",
@@ -8375,21 +8390,6 @@
       "date_sort": "2026-09-22",
       "summary": "TAVR-VLM: Risk-Conditioned Causal Grounding for Hallucination-Resistant Report Generation.",
       "peer_reviewed": true,
-      "task": "",
-      "metric": ""
-    },
-    {
-      "id": 559,
-      "title": "Omni-Woodpecker",
-      "url": "https://arxiv.org/abs/2610.27103",
-      "category": "Mitigation",
-      "subcategory": "External Aug & Verification",
-      "venue": "arXiv'26",
-      "year": 2026,
-      "date": "2026.10.19",
-      "date_sort": "2026-10-19",
-      "summary": "Verification / RAG: Recent Omni LLMs (OLLMs) have demonstrated remarkable capabilities in joint audio-visual reasoning, yet cross-modal hallucinations remain a major challenge.",
-      "peer_reviewed": false,
       "task": "",
       "metric": ""
     },

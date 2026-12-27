@@ -128,15 +128,15 @@ We follow the exact **data-flow order** of an MLLM pipeline, from training data 
 | Paper | Pub | Date | Key Finding / Diagnostic Focus |
 | :--- | :---: | :---: | :--- |
 | [Detecting Hallucinations in SpeechLLMs at Inference Time Using Attention Maps](https://arxiv.org/abs/2604.19565) | **ACL-F'26** | 2026.01.01 | Hallucinations in Speech Large Language Models (SpeechLLMs) pose significant risks, yet existing detection methods typically rely on goldstandard outputs that are costly or impractical to obtain. |
-| [Attribution-Guided Multi-Object Hallucination and Bias Detection in Vision-Language Models](https://doi.org/10.18653/v1/2026.eacl-long.210) | **EACL'26** | 2026.01.01 | Vision-Language Models excel in multi-modal tasks but often hallucinate objects or exhibit linguistic bias by over-repeating object names, especially in complex multi-object scenes. |
+| [Attribution-Guided Multi-Object Hallucination and Bias Detection in Vision-Language Models](https://doi.org/10.18653/v1/2026.eacl-long.210) | **EACL'26** | 2026.01.01 | Analyzes multi-object hallucination and object-name repetition bias in VLMs where language priors overwhelm visual attention, proposing attribution-guided detection. |
 | [When Looking Is Not Enough: Visual Attention Structure Reveals Hallucination in MLLMs](https://arxiv.org/abs/2605.11559) | arXiv'26 | 2026.05.12 | When Looking Is Not Enough: Visual Attention Structure Reveals Hallucination in MLLMs. |
 | [What Makes LVLMs Hallucinate Less? Unveiling the Architectural Factors Behind Hallucination Robustness](https://arxiv.org/abs/2605.30911) | arXiv'26 | 2026.05.29 | Hallucination remains one of the key challenges undermining the reliability of Large Vision-Language Models (LVLMs). |
-| [PAS](https://arxiv.org/abs/2511.11502) | **CVPR'26** | 2026.06.01 | Large visionâ€“language models (LVLMs) are powerful, yet they remain unreliable due to object hallucinations. |
+| [PAS](https://arxiv.org/abs/2511.11502) | **CVPR'26** | 2026.06.01 | Shows LVLMs often ignore images and rely on prior ("prelim") tokens when hallucinating, introducing a conditional mutual-information Prelim Attention Score for detection. |
 | [Understanding the Role of Hallucination in Reinforcement Post-Training of Multimodal Reasoning Models](https://arxiv.org/abs/2604.03179) | **CVPR'26** | 2026.06.01 | Although many studies have reported improved performance, it remains unclear whether RL training truly enables models to learn from visual information. |
 | [Beyond the Global Scores](https://arxiv.org/abs/2604.04863) | **CVPR'26** | 2026.06.01 | Large vision-language models (LVLMs) achieve strong performance on visual reasoning tasks but remain highly susceptible to hallucination. |
-| [Same Attention, Different Truths](https://arxiv.org/abs/2608.07302) | **CVPR'26** | 2026.06.01 | Large Vision-Language Models (LVLMs) often suffer from object hallucination, generating objects that are absent from the image. |
+| [Same Attention, Different Truths](https://arxiv.org/abs/2608.07302) | **CVPR'26** | 2026.06.01 | Finds real and hallucinated objects receive equally strong mid-to-late visual attention and applies logit-lens decoding over visual attention to detect and mitigate object hallucination. |
 | [Taming Hallucinations](https://arxiv.org/abs/2512.24271) | **CVPR'26** | 2026.06.01 | Taming Hallucinations: Boosting MLLMs' Video Understanding via Counterfactual Video Generation. |
-| [Overthinking Causes Hallucination: Tracing Confounder Propagation in Vision Language Models](https://arxiv.org/abs/2603.07619) | **CVPR'26** | 2026.06.01 | Vision Language models (VLMs) often hallucinate nonexistent objects. |
+| [Overthinking Causes Hallucination: Tracing Confounder Propagation in Vision Language Models](https://arxiv.org/abs/2603.07619) | **CVPR'26** | 2026.06.01 | Traces confounder propagation across intermediate layers in VLMs, showing that final-layer attention/entropy detectors miss hallucinations rooted in intermediate reasoning steps. |
 | [Counterfactual Segmentation Reasoning: Diagnosing and Mitigating Pixel-Grounding Hallucination](https://arxiv.org/abs/2506.21546) | **CVPR'26** | 2026.06.01 | Existing evaluations rely almost entirely on text- or labelbased perturbations, which check only whether the predicted mask matches the queried label. |
 | [Density Ridge Selective Prediction for LLM and VLM Hallucination Detection under Calibration Label Scarcity](https://arxiv.org/abs/2606.10198) | arXiv'26 | 2026.06.08 | Hallucination detection in large language and vision-language models is increasingly framed as selective prediction, where a detector assigns a confidence score and abstains when confidence is low. |
 | [Rethinking the Effectiveness of Contrastive Decoding in Mitigating Hallucinations in MLLMs](https://arxiv.org/abs/2607.25196) | arXiv'26 | 2026.07.28 | Multimodal large language models frequently describe objects that are not present in an image. |
@@ -475,7 +475,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IVâ
 </details>
 
 <details>
-<summary><strong>ðŸ§© Attention, Feature & Architecture Intervention (179 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
+<summary><strong>ðŸ§© Attention, Feature & Architecture Intervention (180 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -642,11 +642,12 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IVâ
 | [Hallucination Risk Evaluation Framework for Question-Answering in Video-Language Models](https://arxiv.org/abs/2609.13288) | arXiv'26 | 2026.09.09 | **Attention / Feature**: We propose a black-box target-domain evaluation framework that improves the ranking of fixed VLM answers without updating the answering models. |
 | [Multi-Faceted Evaluation and Mitigation of Emotion Hallucinations in MLLMs](https://arxiv.org/abs/2609.11154) | arXiv'26 | 2026.09.10 | **Attention / Feature**: Multimodal large language models (MLLMs) have shown strong potential in open-ended emotion understanding, yet they often generate emotion hallucinations. |
 | [Grounding Whisper](https://doi.org/10.21437/interspeech.2026-1314) | **Interspeech'26** | 2026.09.27 | **Attention / Feature**: Whisper exhibits robust ASR performance but suffers from hallucinations on silence and non-speech audio, generating spurious transcriptions that undermine production reliability. |
-| [Devils in Question Relay](https://arxiv.org/abs/2609.37568) | arXiv'26 | 2026.09.29 | **Attention / Feature**: Audio-visual large language models (AVLLMs) have made remarkable progress in multimodal understanding and reasoning through interactions among visual, auditory, and linguistic information. |
+| [Devils in Question Relay](https://arxiv.org/abs/2609.37568) | arXiv'26 | 2026.09.29 | **Relay Steering**: Identifies source-confused grounding hallucination in Audio-Visual LLMs and applies source-conditioned relay steering to suppress interference from unused modalities. |
 | [MEDA](https://arxiv.org/abs/2612.16740) | **ICML'26** | 2026.09.29 | **Attention / Feature**: Editing LVLM activations has shown promise for mitigating hallucination with minimal cost. |
 | [Beyond Attention Imbalance](https://arxiv.org/abs/2609.37263) | **ICML'26** | 2026.09.29 | **Attention / Feature**: While Large Vision-Language Models (LVLMs) achieve remarkable success, hallucinations remain a significant barrier to their reliable deployment. |
 | [OmniConfess](https://arxiv.org/abs/2610.02999) | arXiv'26 | 2026.10.02 | **Attention / Feature**: Eliciting Token Confessions to Mitigate Omni-Modal Hallucination: Existing inference-time methods can reduce hallucinations, but rarely reveal which evidence sustains a generated commitment. |
 | [Mitigating Video Hallucinations via Attention-Guided Representation Perturbation](https://arxiv.org/abs/2610.19728) | arXiv'26 | 2026.10.14 | **Attention / Feature**: Contrastive decoding (CD) can mitigate these hallucinations, but its effectiveness depends on how the negative branch weakens visual evidence. |
+| [Omni-Woodpecker](https://arxiv.org/abs/2610.27103) | arXiv'26 | 2026.10.19 | **Evidence-Prior Rebalancing**: Training-free conflict diagnosis, orthogonal hidden-state decomposition, and representation rebalancing for cross-modal hallucination correction in Omni LLMs. |
 | [DreamRealm](https://arxiv.org/abs/2611.06433) | arXiv'26 | 2026.11.04 | **Attention / Feature**: Multimodal large language models (MLLMs) remain prone to visual hallucinations when correct responses depend on subtle visual details. |
 | [SADI](https://doi.org/10.1145/3799682.3841021) | **CIKM'26** | 2026.11.06 | **Attention / Feature**: Large Vision-Language Models (LVLMs) persistently suffer from object hallucinations, generating plausible yet factually incorrect outputs that fabricate objects non-existent in the visual input. |
 | [VOPE](https://arxiv.org/abs/2511.13420) | **ACMMM'26** | 2026.11.09 | **Attention / Feature**: Most research on hallucinations in Large Vision-Language Models (LVLMs) focuses on factual description tasks that prohibit any output absent from the image. |
@@ -662,7 +663,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IVâ
 </details>
 
 <details>
-<summary><strong>ðŸ’¡ External Augmentation, Prompting & Verification (103 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
+<summary><strong>ðŸ’¡ External Augmentation, Prompting & Verification (102 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -767,7 +768,6 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IVâ
 | [RelCheck](https://arxiv.org/abs/2609.27890) | arXiv'26 | 2026.08.21 | **Verification / RAG**: Dual-Evidence Spatial Grounding for VLM Hallucination Correction: Multimodal large language models (MLLMs) frequently generate text that is inconsistent with the input image. |
 | [Semantic-Spatial Agreement Verification for Mitigating Object Hallucination in Multimodal Large Language Models](https://arxiv.org/abs/2609.17269) | arXiv'26 | 2026.09.15 | **Verification / RAG**: We propose Semantic-Spatial Agreement Verification (SSAV), a training-free method for verifying object claims. |
 | [TAVR-VLM](https://arxiv.org/abs/2606.26874) | **LNCS'26** | 2026.09.22 | TAVR-VLM: Risk-Conditioned Causal Grounding for Hallucination-Resistant Report Generation. |
-| [Omni-Woodpecker](https://arxiv.org/abs/2610.27103) | arXiv'26 | 2026.10.19 | **Verification / RAG**: Recent Omni LLMs (OLLMs) have demonstrated remarkable capabilities in joint audio-visual reasoning, yet cross-modal hallucinations remain a major challenge. |
 | [Mitigating Visual Hallucinations via Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation](https://arxiv.org/abs/2510.09733) | **ACMMM'26** | 2026.11.09 | **Verification / RAG**: However, in such multi-image settings, VLMs still often suffer from visual hallucinations and struggle to accurately identify the question-relevant evidence needed for reliable reasoning. |
 | [EVA](https://arxiv.org/abs/2611.33706) | arXiv'26 | 2026.11.25 | **Verification / RAG**: Hallucinations in multimodal large language models (MLLMs) often arise from visual assumptions that go unchecked. |
 </details>
@@ -968,6 +968,7 @@ Selected official repositories for evaluating and mitigating MLLM hallucinations
 | **OPERA** | Token-Level Decoding | [shikiw/OPERA](https://github.com/shikiw/OPERA) | Over-trust penalty & retrospection-allocation decoding |
 | **MemVR** | Token-Level Intervention | [1zhou-Wang/MemVR](https://github.com/1zhou-Wang/MemVR) | Low-overhead visual retracing intervention during decoding |
 | **Woodpecker** | Response-Level Revision | [BradyFU/Woodpecker](https://github.com/BradyFU/Woodpecker) | Training-free post-hoc visual verification & correction framework |
+| **Omni-Woodpecker (OWP)** | Token/Hidden-State Rebalancing | [ZiiJianLiu/Omni-Woodpecker](https://github.com/ZiiJianLiu/Omni-Woodpecker) | Training-free evidence-prior rebalancing for cross-modal hallucinations in Omni LLMs |
 
 <p align="right"><a href="#top">â¬† Back to Top</a></p>
 

@@ -1,0 +1,39 @@
+name: Sync Interactive Paper Explorer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "scripts/build_papers_json.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rebuild docs/papers.json
+        run: python3 scripts/build_papers_json.py
+
+      - name: Commit updated papers.json if changed
+        run: |
+          if git diff --quiet docs/papers.json; then
+            echo "docs/papers.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/papers.json
+          git commit -m "chore: auto-sync docs/papers.json from README.md"
+          git push
