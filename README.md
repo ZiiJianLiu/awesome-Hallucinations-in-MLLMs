@@ -8,7 +8,7 @@
 
 [![Paper Explorer](https://img.shields.io/badge/Interactive-Paper%20Explorer-1B365D?style=flat-square&logo=githubpages&logoColor=white)](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/)
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Papers](https://img.shields.io/badge/Papers-576%2B-4673AC?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs)
+[![Papers](https://img.shields.io/badge/Papers-743%2B-4673AC?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs)
 [![Updated](https://img.shields.io/badge/Updated-Dec%202026-E68A3E?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/commits/main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5FA3A8?style=flat-square)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://github.com/ZiiJianLiu/awesome-Hallucinations-in-MLLMs/pulls)
@@ -20,11 +20,11 @@
 ---
 
 > [!NOTE]
-> **About this repository:** Companion resource for our survey *"A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation."* We organize **576 papers** (mitigation methods, benchmarks, and surveys) along a unified **5-level pipeline taxonomy**: **Data → Module → Token → Model → Response**, linking every hallucination cause to the mechanisms that address it and the metrics that evaluate it.
+> **About this repository:** Companion resource for our survey *"A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation."* We organize **743 papers** (causes & analysis, mitigation methods, benchmarks, and surveys) along a unified **5-level pipeline taxonomy**: **Data → Module → Token → Model → Response**, linking every hallucination cause to the mechanisms that address it and the metrics that evaluate it.
 
 ## 🔥 News
 
-- **`[2026.12]`** Updated the collection to **576 curated papers** (2018–2026) and launched the [Interactive Paper Explorer](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/).
+- **`[2026.12]`** Updated the collection to **743 curated papers** (2018–2026) and launched the [Interactive Paper Explorer](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/).
 - **`[2026.07]`** Expanded the collection past **500 papers** across mitigation methods, benchmarks, and surveys.
 - **`[2026.03]`** Initial public release of **Awesome-Hallucinations-in-MLLMs**.
 
@@ -64,7 +64,7 @@ New to MLLM hallucinations? Follow this curated 4-stage reading path:
 ## 📊 Publication Statistics
 
 <p align="center">
-  <img src="./assets/repo_trends_2026.png" width="88%" alt="MLLM Hallucination Literature Growth 2023-2026" />
+  <img src="./assets/repo_trends_2026.svg" width="90%" alt="MLLM Hallucination Literature Growth 2023-2026" />
 </p>
 
 <p align="center">
@@ -73,15 +73,15 @@ New to MLLM hallucinations? Follow this curated 4-stage reading path:
 
 *Summary of curated papers by publication year (last updated December 2026).*
 
-| Year | Mitigation Methods | Evaluation Benchmarks | Surveys & Reviews | **Total Papers** |
-| :---: | :---: | :---: | :---: | :---: |
-| **2018** | 0 | 1 | 0 | **1** |
-| **2022** | 0 | 0 | 1 | **1** |
-| **2023** | 17 | 17 | 3 | **37** |
-| **2024** | 97 | 52 | 6 | **155** |
-| **2025** | 138 | 25 | 16 | **179** |
-| **2026** | 168 | 30 | 5 | **203** |
-| **Total** | **420** | **125** | **31** | **576** |
+| Year | Causes & Analysis | Mitigation Methods | Evaluation Benchmarks | Surveys & Reviews | **Total Papers** |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **2018** | 0 | 0 | 1 | 0 | **1** |
+| **2022** | 0 | 0 | 0 | 1 | **1** |
+| **2023** | 0 | 17 | 17 | 3 | **37** |
+| **2024** | 0 | 97 | 52 | 7 | **156** |
+| **2025** | 0 | 138 | 25 | 16 | **179** |
+| **2026** | 43 | 266 | 50 | 10 | **369** |
+| **Total** | **43** | **518** | **145** | **37** | **743** |
 
 > [!NOTE]
 > Years denote the initial arXiv release (or conference acceptance year where no preprint date is listed). Counts reflect papers curated in this repository rather than field-wide research progress.
@@ -121,6 +121,57 @@ We follow the exact **data-flow order** of an MLLM pipeline, from training data 
 | **3. Token-Level** *(Internal Processing)* | Cross-Modal Attention Sparsity · Visual Token Redundancy | Text tokens dominate attention over visual cues; excessive or noisy visual patches dilute grounded evidence. |
 | **4. Model-Level** *(Architecture & Objective)* | Suboptimal Training Objective · Sampling Stochasticity | Next-token objectives reward plausibility over truth; decoding randomness selects unsupported low-probability tokens. |
 | **5. Response-Level** *(Context & Generation)* | Sycophancy · Contextual Inertia (Snowballing) | Models agree with false user premises; an early unsupported claim propagates and compounds across later tokens/turns. |
+
+<details>
+<summary><strong>🔬 Hallucination Causes, Attribution &amp; Diagnostic Analysis (43 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
+
+| Paper | Pub | Date | Key Finding / Diagnostic Focus |
+| :--- | :---: | :---: | :--- |
+| [Detecting Hallucinations in SpeechLLMs at Inference Time Using Attention Maps](https://arxiv.org/abs/2604.19565) | **ACL-F'26** | 2026.01.01 | Hallucinations in Speech Large Language Models (SpeechLLMs) pose significant risks, yet existing detection methods typically rely on goldstandard outputs that are costly or impractical to obtain. |
+| [Attribution-Guided Multi-Object Hallucination and Bias Detection in Vision-Language Models](https://doi.org/10.18653/v1/2026.eacl-long.210) | **EACL'26** | 2026.01.01 | Vision-Language Models excel in multi-modal tasks but often hallucinate objects or exhibit linguistic bias by over-repeating object names, especially in complex multi-object scenes. |
+| [When Looking Is Not Enough: Visual Attention Structure Reveals Hallucination in MLLMs](https://arxiv.org/abs/2605.11559) | arXiv'26 | 2026.05.12 | When Looking Is Not Enough: Visual Attention Structure Reveals Hallucination in MLLMs. |
+| [What Makes LVLMs Hallucinate Less? Unveiling the Architectural Factors Behind Hallucination Robustness](https://arxiv.org/abs/2605.30911) | arXiv'26 | 2026.05.29 | Hallucination remains one of the key challenges undermining the reliability of Large Vision-Language Models (LVLMs). |
+| [PAS](https://arxiv.org/abs/2511.11502) | **CVPR'26** | 2026.06.01 | Large vision–language models (LVLMs) are powerful, yet they remain unreliable due to object hallucinations. |
+| [Understanding the Role of Hallucination in Reinforcement Post-Training of Multimodal Reasoning Models](https://arxiv.org/abs/2604.03179) | **CVPR'26** | 2026.06.01 | Although many studies have reported improved performance, it remains unclear whether RL training truly enables models to learn from visual information. |
+| [Beyond the Global Scores](https://arxiv.org/abs/2604.04863) | **CVPR'26** | 2026.06.01 | Large vision-language models (LVLMs) achieve strong performance on visual reasoning tasks but remain highly susceptible to hallucination. |
+| [Same Attention, Different Truths](https://arxiv.org/abs/2608.07302) | **CVPR'26** | 2026.06.01 | Large Vision-Language Models (LVLMs) often suffer from object hallucination, generating objects that are absent from the image. |
+| [Taming Hallucinations](https://arxiv.org/abs/2512.24271) | **CVPR'26** | 2026.06.01 | Taming Hallucinations: Boosting MLLMs' Video Understanding via Counterfactual Video Generation. |
+| [Overthinking Causes Hallucination: Tracing Confounder Propagation in Vision Language Models](https://arxiv.org/abs/2603.07619) | **CVPR'26** | 2026.06.01 | Vision Language models (VLMs) often hallucinate nonexistent objects. |
+| [Counterfactual Segmentation Reasoning: Diagnosing and Mitigating Pixel-Grounding Hallucination](https://arxiv.org/abs/2506.21546) | **CVPR'26** | 2026.06.01 | Existing evaluations rely almost entirely on text- or labelbased perturbations, which check only whether the predicted mask matches the queried label. |
+| [Density Ridge Selective Prediction for LLM and VLM Hallucination Detection under Calibration Label Scarcity](https://arxiv.org/abs/2606.10198) | arXiv'26 | 2026.06.08 | Hallucination detection in large language and vision-language models is increasingly framed as selective prediction, where a detector assigns a confidence score and abstains when confidence is low. |
+| [Rethinking the Effectiveness of Contrastive Decoding in Mitigating Hallucinations in MLLMs](https://arxiv.org/abs/2607.25196) | arXiv'26 | 2026.07.28 | Multimodal large language models frequently describe objects that are not present in an image. |
+| [Role-Break in Attention Heads](https://arxiv.org/abs/2607.29412) | arXiv'26 | 2026.07.31 | Despite remarkable progress in vision-language generation, Vision-Language Models (VLMs) remain prone to hallucinations, producing content that is inconsistent with or unsupported by the input image. |
+| [RECAP](https://arxiv.org/abs/2609.26093) | arXiv'26 | 2026.08.04 | We formulate relation-grounded selective prediction: accept or reject an already-produced yes/no answer by auditing its visual support, rather than treating uncertainty as evidence. |
+| [Targeting the Attention Heads Behind Object Hallucination in LLaVA](https://arxiv.org/abs/2608.24966) | arXiv'26 | 2026.08.25 | Vision-language models such as LLaVA-1.5-7B often hallucinate objects absent from the image when generating captions. |
+| [Stroke-Level Connectivity Verification: Grounding Vision-Language Models Against Topology Hallucination in Diagram Understanding](https://doi.org/10.1007/978-3-032-36023-6_19) | **LNCS'26** | 2026.08.26 | Stroke-Level Connectivity Verification: Grounding Vision-Language Models Against Topology Hallucination in Diagram Understanding. |
+| [Does Playing it Safe Count as Faithfulness? Reassessing LVLM Hallucination Mitigation Methods](https://arxiv.org/abs/2609.01888) | arXiv'26 | 2026.09.01 | We evaluate six mitigation methods across three LVLMs and four benchmarks, including hallucination-focused evaluation and the diverse capability benchmark MMStar. |
+| [Detecting Object Hallucinations in Large Vision-Language Models via Cross-Modal Attention Drifts and Mask-Based Verification](https://arxiv.org/abs/2609.02028) | arXiv'26 | 2026.09.02 | Despite recent advances in large vision-language models (LVLMs), object hallucination remains a major barrier to their reliable deployment. |
+| [Two-Token Features and Small-Large Ensembles for VLM Hallucination Detection](https://arxiv.org/abs/2609.10244) | arXiv'26 | 2026.09.09 | We present our system for the SHROOM-Visions 2026 shared task on character-level VLM hallucination detection. |
+| [Can We Trust Video Hallucination Detectors? VidHalLoc for Evaluating the Evaluators](https://arxiv.org/abs/2609.09895) | arXiv'26 | 2026.09.09 | Existing benchmarks mainly evaluate model hallucinations, and heterogeneous mechanisms make detector reliability difficult to compare. |
+| [HIVE](https://arxiv.org/abs/2607.07507) | **LNCS'26** | 2026.09.11 | HIVE: Understanding Post-hallucination Reasoning in Vision Language Models. |
+| [TruthLens](https://arxiv.org/abs/2608.05616) | **LNCS'26** | 2026.09.16 | TruthLens: Object Hallucination Detection via Self-evaluating Truthfulness Scores in LVLMs. |
+| [VIHD](https://arxiv.org/abs/2605.20772) | **LNCS'26** | 2026.09.22 | VIHD: Visual Intervention-Based Hallucination Detection for Medical Visual Question Answering. |
+| [Beneath the Scores](https://arxiv.org/abs/2609.28991) | arXiv'26 | 2026.09.24 | Rethinking Hallucination Evaluation for Video Understanding Models: Video understanding is increasingly performed by multi-stage LLM agents that separate temporal grounding, visual observation, and reasoning. |
+| [GHOST-Q](https://arxiv.org/abs/2609.29999) | arXiv'26 | 2026.09.24 | We present GHOST-Q, a cross-precision controlled evaluation of three 8B VLM families under FP16, INT8, and NF4 across utility and hallucination-sensitive benchmarks. |
+| [Detecting Clinical Hallucinations in LVLMs via Counterfactual Visual Grounding Uncertainty](https://arxiv.org/abs/2606.28520) | **LNCS'26** | 2026.09.26 | Detecting Clinical Hallucinations in LVLMs via Counterfactual Visual Grounding Uncertainty. |
+| [Rethinking RAG](https://doi.org/10.1007/978-3-032-38062-3_50) | **LNCS'26** | 2026.09.26 | Rethinking RAG: Mitigating Text-Driven Hallucinations Via Feature-Level Retrieval Integration in Medical LVLMs. |
+| [VideoHEDGE](https://arxiv.org/abs/2601.08557) | arXiv'26 | 2026.10.01 | Hallucinations in video-capable vision-language models (Video-VLMs) remain frequent and high-confidence, while existing uncertainty metrics often fail to align with correctness. |
+| [Anatomy of a Lie](https://arxiv.org/abs/2603.15557) | **LNCS'26** | 2026.10.02 | Anatomy of a Lie: A Multi-stage Diagnostic Framework for Tracing Hallucinations in Vision-Language Models. |
+| [Does Location Matter? A Black-Box Causal Audit Reveals Model-Dependent Audio Grounding in LALM Hallucination](https://arxiv.org/abs/2610.13112) | arXiv'26 | 2026.10.09 | Large audio-language models (LALMs) frequently exhibit object hallucination, affirming absent sounds. |
+| [Rethinking in Spikes](https://arxiv.org/abs/2611.12901) | arXiv'26 | 2026.10.14 | Mitigating Hallucinations in MDLMs with Step-Aware Decoding: Recent advancements in multimodal diffusion language models (MDLMs) have exhibited strong global modeling capabilities through iterative refinement. |
+| [Visually Irrelevant Hallucinations in Medical Vision-Language Models](https://arxiv.org/abs/2610.38389) | arXiv'26 | 2026.10.28 | We refer to these errors as visually irrelevant hallucinations and investigate them at the phrase level. |
+| [Internal Stability Signals for Selective Verification and Hallucination Mitigation in Vision-Language Models](https://doi.org/10.1145/3799682.3841147) | **CIKM'26** | 2026.11.06 | Internal Stability Signals for Selective Verification and Hallucination Mitigation in Vision-Language Models. |
+| [The Calibration Parabola](https://doi.org/10.1007/978-981-92-7201-3_5) | **LNCS'26** | 2026.11.08 | The Calibration Parabola: Contrastive Decoding does not Reduce Hallucination in Vision-Language Models. |
+| [HalluScope](https://arxiv.org/abs/2607.21105) | **ACMMM'26** | 2026.11.09 | Existing studies primarily address this problem through coarse-grained detection. |
+| [Beyond Language Priors](https://arxiv.org/abs/2609.00231) | **ACMMM'26** | 2026.11.09 | Existing research on object hallucination in multimodal large language models (MLLMs) predominantly attributes the problem to language priors such as over-reliance on textual co-occurrence statistics. |
+| [PROVE](https://arxiv.org/abs/2609.29604) | **ACMMM'26** | 2026.11.09 | In medical visual question answering (VQA), hallucinations of vision-language models (VLMs) may lead to confident but incorrect responses, raising the risk of diagnostic errors. |
+| [From Attention to Semantics](https://arxiv.org/abs/2611.25789) | arXiv'26 | 2026.11.19 | Large Audio-Language Models (LALMs) excel at diverse audio tasks, yet remain prone to hallucinating sound events absent from the input. |
+| [UHP Detection](https://arxiv.org/abs/2608.03817) | **TMLR'26** | 2026.12.01 | Large vision--language models (LVLMs) demonstrate strong multimodal reasoning capabilities but remain prone to hallucination, where model predictions are not grounded in visual evidence. |
+| [Beyond the Current Prediction](https://arxiv.org/abs/2612.04714) | arXiv'26 | 2026.12.02 | Large vision-language models (LVLMs) can confidently generate objects that are plausible under the generated context but absent from the image. |
+| [When Text Lies, Patches Don't: Jacobian Lenses for Object Hallucination Detection in Multimodal LLMs](https://arxiv.org/abs/2612.04517) | arXiv'26 | 2026.12.02 | While Multimodal Large Language Models (MLLMs) exhibit remarkable capabilities, they remain prone to hallucinating nonexistent objects when describing visual scenes. |
+| [Measured Intervention Value Depends on the Evaluation Setting: Attribution in Discriminative VLM Hallucination Benchmarks](https://arxiv.org/abs/2612.14640) | arXiv'26 | 2026.12.09 | We measure this information as Residual Intervention Value (RIV): the held-out log-loss reduction when a label predictor also receives the intervention response (the change in the Yes-No margin). |
+
+</details>
 
 <p align="right"><a href="#top">⬆ Back to Top</a></p>
 
@@ -169,10 +220,10 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 ### 🗂️ Mitigation Paper Lists
 
 > [!TIP]
-> Looking for a specific method, conference, or year? Try the **[Interactive Paper Explorer](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/)** for instant search and multi-facet filtering across all 576 papers.
+> Looking for a specific method, conference, or year? Try the **[Interactive Paper Explorer](https://ziijianliu.github.io/awesome-Hallucinations-in-MLLMs/)** for instant search and multi-facet filtering across all 743 papers.
 
 <details>
-<summary><strong>⚖️ Training, Alignment & Data Curation (101 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
+<summary><strong>⚖️ Training, Alignment & Data Curation (118 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -278,10 +329,27 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [SAVOR](https://arxiv.org/abs/2609.16601) | arXiv'26 | 2026.11.27 | **SAVOR**: Addresses hallucination in multimodal large language models. |
 | [From Squeezing to Grounding](https://arxiv.org/abs/2612.24442) | arXiv'26 | 2026.12.15 | **From Squeezing to Grounding**: We propose Visual Guided Direct Preference Optimization (VGDPO), which relaxes negative updates on rejected responses according to multimodal squeezing risk. |
 
+| [Adversarial Orthogonal Disentanglement for LVLM Hallucination Mitigation](https://arxiv.org/abs/2605.25377) | arXiv'26 | 2026.05.25 | **Alignment / Tuning**: Large Vision-Language Models (LVLMs) have advanced multimodal understanding, yet their reliability is limited by hallucination, where generated content conflicts with visual facts. |
+| [VES-RFT](https://doi.org/10.1109/cvpr54509.2026.00392) | **CVPR'26** | 2026.06.01 | **Alignment / Tuning**: Vision-Language Models (VLMs) often over-rely on linguistic priors even when images are provided, leading to object hallucinations. |
+| [Internalizing Visual Retracing](https://doi.org/10.1109/icme66108.2026.11791757) | **ICME'26** | 2026.07.01 | **Alignment / Tuning**: Existing mitigation strategies face a dilemma: inference-time interventions incur high latency, while training-based methods rely on expensive, style-inconsistent external supervision. |
+| [Looking Back and Forth](https://arxiv.org/abs/2603.07048) | **LNCS'26** | 2026.09.14 | Looking Back and Forth: Cross-Image Attention Calibration and Attentive Preference Learning for Multi-image Hallucination Mitigation. |
+| [Context Blindness in DPO](https://arxiv.org/abs/2608.12158) | **LNCS'26** | 2026.09.15 | Context Blindness in DPO: Mitigating Object Hallucination in MLLMs via Context-Calibrated Preference Optimization. |
+| [Contrastive-Guided Self-supervised Latent Visual Reasoning for Hallucination Mitigation](https://doi.org/10.1007/978-3-032-37490-5_28) | **LNCS'26** | 2026.09.16 | **Alignment / Tuning**: Contrastive-Guided Self-supervised Latent Visual Reasoning for Hallucination Mitigation. |
+| [DEEPO](https://arxiv.org/abs/2609.28570) | arXiv'26 | 2026.09.23 | **Alignment / Tuning**: Dual-Entropy Enhanced Policy Optimization for Hallucination in MLLMs: Reinforcement learning (RL) is widely used to sharpen reasoning in multimodal large language models (MLLMs), yet its effect on hallucination is uneven. |
+| [MergeHEIR](https://arxiv.org/abs/2609.32422) | arXiv'26 | 2026.09.26 | **Alignment / Tuning**: Mitigating Multimodal Hallucinations as the Tax of Model Merging: Model merging consolidates task-specialized experts into a single deployable model. |
+| [Hallucination Reduction for LLM-Based Audio Understanding via Multimodal Direct Preference Optimization](https://arxiv.org/abs/2610.04004) | arXiv'26 | 2026.10.02 | **Alignment / Tuning**: Large Audio Language Models (LALMs) are prone to hallucinating and over-relying on text priors when simultaneously presented with audio and text inputs. |
+| [DVLA](https://doi.org/10.1145/3767308.3836086) | **ACMMM'26** | 2026.11.09 | DVLA: A Dynamic Vision-Language Alignment Framework for Mitigating Hallucination in LVLMs. |
+| [Mitigating Hallucinations in Large Multimodal Reasoning Models by Regulating Parametric Prior Drift](https://doi.org/10.1145/3767308.3835890) | **ACMMM'26** | 2026.11.09 | **Alignment / Tuning**: However, they remain highly vulnerable to multimodal hallucinations over extended reasoning trajectories. |
+| [VEPO](https://arxiv.org/abs/2611.18096) | arXiv'26 | 2026.11.13 | **Alignment / Tuning**: Large vision-language models (LVLMs) achieve strong multimodal performance, yet they remain prone to object hallucination---generating answers that are linguistically fluent but visually ungrounded. |
+| [SARGO](https://arxiv.org/abs/2611.19388) | arXiv'26 | 2026.11.14 | **Alignment / Tuning**: Vision-language models remain susceptible to visual hallucinations, often mixing grounded information with unsupported claims in the same response. |
+| [GEM-MM](https://arxiv.org/abs/2611.20016) | arXiv'26 | 2026.11.15 | **Alignment / Tuning**: Reducing VLM Hallucination with Entropy-Guided Preference Alignment: Vision-language models (VLMs) are routinely aligned with offline pairwise RLHF objectives, but multimodal preference data is scarce and treats every response token as equally informative. |
+| [Beyond Seeing](https://arxiv.org/abs/2611.20478) | arXiv'26 | 2026.11.16 | **Alignment / Tuning**: Large vision-language models can produce fluent responses containing objects, attributes, or relations unsupported by the image. |
+| [More Powerful, Less Verifiable? Mitigating Hard-to-Verify Hallucinations in MLLM's Reinforcement Learning](https://arxiv.org/abs/2611.32055) | arXiv'26 | 2026.11.24 | **Alignment / Tuning**: However, emerging evidence suggests that reward optimization can produce outputs whose errors are harder for humans to detect. |
+| [Seeing Only What Exists](https://arxiv.org/abs/2612.00656) | arXiv'26 | 2026.12.01 | **Alignment / Tuning**: Vision-Language Models (VLMs) such as CLIP achieve strong performance in zero-shot recognition, but often suffer from hallucination, assigning high confidence to visual attributes absent from the image. |
 </details>
 
 <details>
-<summary><strong>🎛️ Decoding Strategies (88 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
+<summary><strong>🎛️ Decoding Strategies (118 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -374,10 +442,40 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [RoCA](https://arxiv.org/abs/2612.16296) | arXiv'26 | 2026.12.10 | **RoCA**: Motivated by these findings, we propose Recover-or-Calibrate Ambiguity-Aware Decoding (RoCA), a training-free framework that explicitly models recoverability to. |
 | [Mitigating Hallucinations in Multi-Turn...](https://arxiv.org/abs/2612.24565) | arXiv'26 | 2026.12.15 | **Mitigating Hallucinations in Multi-Turn...**: To address this trade-off without fine-tuning backbone parameters, we propose History-Vision Mixture Decoding (HVMD), which formulates multi-turn evidence balancing. |
 
+| [CCD](https://arxiv.org/abs/2509.23379) | **ACL-F'26** | 2026.01.01 | **Decoding**: Multimodal large language models (MLLMs) have recently achieved remarkable progress in radiology by integrating visual perception with natural language understanding. |
+| [Mitigating Hallucinations in Large Vision-Language Models via Visual-Enhanced Contrastive Decoding](https://doi.org/10.1109/tmm.2026.3651099) | **IEEE TMM'26** | 2026.01.01 | **Decoding**: Despite significant advancements in large visual-language models (LVLMs), hallucinations remain a major bottleneck in their practical applications. |
+| [Anatomical Region-Guided Contrastive Decoding: A Plug-and-Play Strategy for Mitigating Hallucinations in Medical VLMs](https://arxiv.org/abs/2512.17189) | **AAAI'26** | 2026.03.14 | **Decoding**: Medical Vision-Language Models (MedVLMs) show immense promise in clinical applicability. |
+| [Multi-Agent Diagnostic Collaboration and Segmentation-Aware Residual Decoding for Hallucination-Resistant Medical VQA](https://doi.org/10.1109/icassp55912.2026.11464397) | **ICASSP'26** | 2026.04.21 | **Decoding**: We propose a training-free framework termed multi-agent diagnostic collaboration with segmentation-aware residual decoding. |
+| [Mitigating Language Prior-Induced Hallucinations via Bi-Level Contrastive Decoding](https://doi.org/10.1109/icassp55912.2026.11463602) | **ICASSP'26** | 2026.04.21 | **Decoding**: However, they remain highly susceptible to hallucinations, largely due to an over-reliance on language priors from prompts and inherent model priors. |
+| [SEASON](https://arxiv.org/abs/2512.04643) | **CVPR'26** | 2026.06.01 | **Decoding**: Video Large Language Models (VideoLLMs) have shown remarkable progress in video understanding. |
+| [MAD](https://arxiv.org/abs/2601.21181) | **CVPR'26** | 2026.06.01 | **Decoding**: Multimodal Large Language Models (MLLMs) suffer from cross-modal hallucinations, where one modality inappropriately influences generation about another, leading to fabricated output. |
+| [3D-VCD](https://arxiv.org/abs/2604.08645) | **CVPR'26** | 2026.06.01 | **Decoding**: Large multimodal models are increasingly used as the reasoning core of embodied agents operating in 3D environments, yet they remain prone to hallucinations that can produce unsafe and ungrounded decisions. |
+| [Alleviating Hallucinations in Large Vision-Language Models via Decoding-Time Perturbation Adaptation](https://doi.org/10.1109/cvprf71909.2026.00944) | **CVPR'26** | 2026.06.01 | **Decoding**: Large-Vision Language Models (LVLMs) have demonstrated remarkable progress in narrowing the modality gap between vision and language. |
+| [Mitigating Multimodal Hallucinations via Uncertainty-aware Adaptive Decoding](https://doi.org/10.1109/icme66108.2026.11790705) | **ICME'26** | 2026.07.01 | **Decoding**: Multimodal Large Language Models (MLLMs) perform strongly on multimodal tasks but remain prone to hallucinations, posing challenges to their reliability in practical applications. |
+| [TokTic](https://doi.org/10.1109/icme66108.2026.11790507) | **ICME'26** | 2026.07.01 | TokTic: Alleviating Multimodal Hallucinations via Token-Intervention Decoding. |
+| [Att-VCD](https://doi.org/10.1007/978-981-92-3432-5_43) | **LNCS'26** | 2026.07.14 | Att-VCD: Mitigating Hallucination in MLLMs via Attention-Guided Visual Contrastive Decoding. |
+| [Which Tone Hurts? Calibrated Tone Contrastive Decoding for Fabrication Hallucination in Vision-Language Models](https://arxiv.org/abs/2607.26536) | arXiv'26 | 2026.07.29 | **Decoding**: Large vision-language models (LVLMs) often fabricate answers to questions that the image cannot answer. |
+| [Hallucinations Leave a Grounding Signature:Verifier-Guided Decoding for Selective Object Correction](https://arxiv.org/abs/2607.27823) | arXiv'26 | 2026.07.30 | **Decoding**: Large vision-language models (LVLMs) often hallucinate objects that are absent from an image. |
+| [CAD](https://arxiv.org/abs/2609.04247) | arXiv'26 | 2026.08.26 | **Decoding**: By avoiding the additional parameter updates required by training-based methods, training-free decoding offers an appealing approach to mitigating these hallucinations. |
+| [Proximity-Constrained Counterfactual Decoding for Hallucination-Robust Medical VQA](https://doi.org/10.1007/978-3-032-37335-9_23) | **LNCS'26** | 2026.09.13 | **Decoding**: Proximity-Constrained Counterfactual Decoding for Hallucination-Robust Medical VQA. |
+| [Unmasking-Time Visual Calibration for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models](https://doi.org/10.1007/978-3-032-37422-6_19) | **LNCS'26** | 2026.09.19 | **Decoding**: Unmasking-Time Visual Calibration for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models. |
+| [Counterfactual Anatomy-Guided Spatial-Temporal Decoding for Annotation-Free Hallucination Mitigation in Medical VLMs](https://arxiv.org/abs/2608.17427) | **LNCS'26** | 2026.09.22 | **Decoding**: Counterfactual Anatomy-Guided Spatial-Temporal Decoding for Annotation-Free Hallucination Mitigation in Medical VLMs. |
+| [TAD](https://arxiv.org/abs/2609.07286) | **Interspeech'26** | 2026.09.27 | **Decoding**: We propose Token-Adaptive Decoding (TAD), a training-free strategy for hallucination mitigation that grounds the initial yes/no decision by contrasting logits under real audio with a matched silent reference. |
+| [Beyond Logits](https://arxiv.org/abs/2611.34207) | **ICML'26** | 2026.09.29 | **Decoding**: Coherent Hallucination Mitigation via Attention Contrastive Decoding: Large Vision-Language Models (LVLMs) demonstrate impressive multimodal capabilities, yet suffer from hallucination - generating factually inaccurate content. |
+| [Relevant Evidence Decoding for Audio-Visual Hallucination Mitigation](https://arxiv.org/abs/2610.02976) | arXiv'26 | 2026.10.02 | **Decoding**: Audio-Visual Large Language Models (AV-LLMs) remain prone to cross-modal hallucinations, where one modality incorrectly affects predictions about another. |
+| [Risk Decomposition for Hallucination-Aware Video Sampling](https://arxiv.org/abs/2610.26069) | arXiv'26 | 2026.10.19 | **Decoding**: Despite achieving high visual fidelity, video models still suffer from physical hallucinations, limiting their reliability as world simulators. |
+| [Entropy-Gated Dynamic Rectification for Object Hallucination in Large Vision-Language Models](https://arxiv.org/abs/2611.04438) | arXiv'26 | 2026.11.03 | **Decoding**: Large Vision-Language Models (LVLMs) routinely name objects that are absent from the image. |
+| [Awakening Visual Intuition](https://doi.org/10.1007/978-981-92-7201-3_26) | **LNCS'26** | 2026.11.08 | Awakening Visual Intuition: Mitigating Visual Hallucinations in LVLMs via Dynamic Decoding Intervention. |
+| [PACD](https://arxiv.org/abs/2611.22456) | arXiv'26 | 2026.11.17 | **Decoding**: Existing training-free decoding methods mitigate these errors through modality perturbation or relevance-based weighting. |
+| [Support-Guided Triadic Decoding for Hallucination Mitigation in Multimodal Dialogue with LVLMs](https://arxiv.org/abs/2611.25535) | arXiv'26 | 2026.11.19 | **Decoding**: In multimodal multi-turn dialogue, dialogue history plays a dual role: reliable responses provide useful context for subsequent turns, whereas hallucinated responses can propagate errors across turns. |
+| [Contrast Where It Matters](https://arxiv.org/abs/2611.25524) | arXiv'26 | 2026.11.19 | **Decoding**: Training-free contrastive decoding mitigates hallucinations by contrasting the original prediction with an auxiliary one that exposes linguistic priors. |
+| [Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs](https://arxiv.org/abs/2612.02269) | arXiv'26 | 2026.12.01 | **Decoding**: Audio-visual large language models answer every question under the joint audio-visual condition, even when the question is answerable from audio alone or from video alone. |
+| [RaS](https://doi.org/10.1007/978-981-92-8964-6_27) | **LNCS'26** | 2026.12.06 | RaS: Mitigating Hallucinations in MLLMs via Input Unification and Contrastive Decoding. |
+| [CaL-VCD](https://arxiv.org/abs/2612.16828) | arXiv'26 | 2026.12.10 | **Decoding**: Large vision-language models (LVLMs) can generate fluent responses containing objects, attributes, or relations unsupported by the input image. |
 </details>
 
 <details>
-<summary><strong>🧩 Attention, Feature & Architecture Intervention (135 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
+<summary><strong>🧩 Attention, Feature & Architecture Intervention (179 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -517,10 +615,54 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [The Relevance Trap](https://arxiv.org/abs/2612.34553) | arXiv'26 | 2026.12.21 | **The Relevance Trap**: To mitigate self-confirmation, we introduce SHARP, a training-free, concentration-adaptive pruning method that restores complementary context and attenuates. |
 | [Attending Yet Hallucinating](https://arxiv.org/abs/2612.40377) | arXiv'26 | 2026.12.24 | **Attending Yet Hallucinating**: Motivated by this finding, we introduce Suppression-prioritized Evidence for Answer Recalibration (SPEAR), a training-free inference method. |
 
+| [Overconfidence and Calibration in Medical VQA: Empirical Findings and Hallucination-Aware Mitigation](https://arxiv.org/abs/2604.02543) | arXiv'26 | 2026.01.01 | **Attention / Feature**: As vision-language models (VLMs) are increasingly deployed in clinical decision support, more than accuracy is required: knowing when to trust their predictions is equally critical. |
+| [Mitigating Multimodal Hallucination Through Effective and Perception-Aware Granularity Alignment](https://doi.org/10.1109/taslpro.2026.3703183) | **IEEE TASLP'26** | 2026.01.01 | **Attention / Feature**: Hallucinations in Large Vision-Language Models (LVLMs) have garnered great attention in recent studies. |
+| [Latent Attention Denoising](https://doi.org/10.18653/v1/2026.acl-long.1327) | **ACL'26** | 2026.01.01 | **Attention / Feature**: Visual hallucination remains a major obstacle to the reliability of Large Vision-Language Models (LVLMs). |
+| [SmartSight](https://arxiv.org/abs/2512.18671) | **AAAI'26** | 2026.03.14 | **Attention / Feature**: Despite Video Large Language Models (Video-LLMs) having rapidly advanced in recent years, perceptual hallucinations pose a substantial safety risk, which severely restricts their real-world applicability. |
+| [Listen like a Teacher](https://arxiv.org/abs/2511.14219) | **AAAI'26** | 2026.03.14 | **Attention / Feature**: The Whisper model, an open-source automatic speech recognition system, is widely adopted for its strong performance across multilingual and zero-shot settings. |
+| [Focus Matters](https://arxiv.org/abs/2604.03556) | arXiv'26 | 2026.04.04 | **Attention / Feature**: In this work, we investigate hallucination from the perspective of attention-value dynamics inside LVLM vision encoders. |
+| [HalluClear](https://arxiv.org/abs/2604.17284) | arXiv'26 | 2026.04.19 | **Attention / Feature**: Diagnosing, Evaluating and Mitigating Hallucinations in GUI Agents: While progress in GUI agents has been largely driven by industrial-scale training, ungrounded hallucinations often trigger cascading failures in real-world deployments. |
+| [LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models](https://arxiv.org/abs/2604.18803) | arXiv'26 | 2026.04.20 | **Attention / Feature**: LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models. |
+| [Hallucination reduction with CASAL: Contrastive Activation Steering For Amortized Learning](https://arxiv.org/abs/2510.02324) | **ICLR'26** | 2026.04.20 | **Attention / Feature**: Large Language Models (LLMs) exhibit impressive capabilities but often hallucinate, confidently providing incorrect answers instead of admitting ignorance. |
+| [VCE](https://arxiv.org/abs/2604.19412) | **ICASSP'26** | 2026.04.21 | **Attention / Feature**: Large vision–language models (LVLMs) frequently suffer from Object Hallucination (OH), wherein they generate descriptions containing objects that are not actually present in the input image. |
+| [Causal Evidence for Attention Head Imbalance in Modality Conflict Hallucination](https://arxiv.org/abs/2605.19250) | arXiv'26 | 2026.05.19 | **Attention / Feature**: Modality-conflict hallucination occurs when multimodal large language models (MLLMs) prioritize erroneous textual premises over contradictory visual evidence. |
+| [Zina](https://arxiv.org/abs/2506.13130) | **CVPR'26** | 2026.06.01 | **Attention / Feature**: Multimodal Fine-grained Hallucination Detection and Editing: To this end, we propose a novel task of multimodal fine-grained hallucination detection and editing for MLLMs. |
+| [One Token, Two Fates](https://arxiv.org/abs/2603.10360) | **CVPR'26** | 2026.06.01 | **Attention / Feature**: Current training-free methods tackle MLLM hallucination with separate strategies: either enhancing visual signals or suppressing text inertia. |
+| [HAIT](https://doi.org/10.1109/cvprf71909.2026.00583) | **CVPR'26** | 2026.06.01 | **Attention / Feature**: Large vision-language models (LVLMs) often hallucinate objects due to language priors, including spurious cooccurrence patterns learned from pure text corpora. |
+| [Attention Never Lie](https://doi.org/10.1109/cvprf71909.2026.00854) | **CVPR'26** | 2026.06.01 | Attention Never Lie: Visual Attention Defocus Reveals and Rectifies Hallucinations in MLLMs. |
+| [CausalLens](https://doi.org/10.1109/cvpr54509.2026.00395) | **CVPR'26** | 2026.06.01 | **Attention / Feature**: Despite this progress, they remain prone to hallucination, where model outputs conflict with the visual input due to an over-reliance on textual priors. |
+| [Envision, Attend, Then Respond](https://doi.org/10.1109/cvpr54509.2026.01704) | **CVPR'26** | 2026.06.01 | **Attention / Feature**: We propose Envision-Attend-Respond (EnAR), a training-free framework that leverages visual priors to steer the model’s attention toward counterfactual elements in the image. |
+| [Unstitching the Chimera](https://doi.org/10.1109/cvpr54509.2026.00394) | **CVPR'26** | 2026.06.01 | **Attention / Feature**: We introduce a frame-first study of Chimera Hallucination: model stitches visual segments that exist in space and time but do not belong to the same event chain, producing a spurious continuous story. |
+| [Evaluating and Easing Hallucinations for GUI Grounding](https://doi.org/10.1109/cvpr54509.2026.03748) | **CVPR'26** | 2026.06.01 | **Attention / Feature**: Evaluating and Easing Hallucinations for GUI Grounding. |
+| [ReVCT](https://doi.org/10.1109/icme66108.2026.11790385) | **ICME'26** | 2026.07.01 | **Attention / Feature**: Unlike text-only large models, MLLMs are susceptible to hallucination when insufficient attention is allocated to vision tokens during image-grounded text generation. |
+| [Unified Hallucination Fuzzing for Multimodal Large Language Models](https://arxiv.org/abs/2608.07525) | arXiv'26 | 2026.07.15 | **Attention / Feature**: Existing evaluations, predominantly based on static benchmarks, suffer from narrow taxonomical coverage and rapid performance saturation, failing to reflect model robustness in evolving real-world scenarios. |
+| [Focus on This, Not That! Mitigating Hallucinations in LVLMs via Discriminative Visual Enhancement](https://doi.org/10.1007/978-981-92-3444-8_28) | **LNCS'26** | 2026.07.15 | **Attention / Feature**: Focus on This, Not That! Mitigating Hallucinations in LVLMs via Discriminative Visual Enhancement. |
+| [Eliminating Object Hallucination in MLLMs via Convex Potential Flow Intervention](https://doi.org/10.1007/978-3-032-31441-3_33) | **LNCS'26** | 2026.07.25 | **Attention / Feature**: Eliminating Object Hallucination in MLLMs via Convex Potential Flow Intervention. |
+| [When Model Priors Conflict with Visual Evidence: Mitigating Commonsense-Driven Hallucinations by Selective Prior Calibration](https://arxiv.org/abs/2607.29240) | arXiv'26 | 2026.07.31 | **Attention / Feature**: In vision--language models, commonsense-driven hallucination (CDH) occurs when a model's commonsense prior overrides clear visual evidence of an atypical state. |
+| [Hallucination Risk Evaluation Framework for Question-Answering in Video-Language Models](https://arxiv.org/abs/2609.13288) | arXiv'26 | 2026.09.09 | **Attention / Feature**: We propose a black-box target-domain evaluation framework that improves the ranking of fixed VLM answers without updating the answering models. |
+| [Multi-Faceted Evaluation and Mitigation of Emotion Hallucinations in MLLMs](https://arxiv.org/abs/2609.11154) | arXiv'26 | 2026.09.10 | **Attention / Feature**: Multimodal large language models (MLLMs) have shown strong potential in open-ended emotion understanding, yet they often generate emotion hallucinations. |
+| [Grounding Whisper](https://doi.org/10.21437/interspeech.2026-1314) | **Interspeech'26** | 2026.09.27 | **Attention / Feature**: Whisper exhibits robust ASR performance but suffers from hallucinations on silence and non-speech audio, generating spurious transcriptions that undermine production reliability. |
+| [Devils in Question Relay](https://arxiv.org/abs/2609.37568) | arXiv'26 | 2026.09.29 | **Attention / Feature**: Audio-visual large language models (AVLLMs) have made remarkable progress in multimodal understanding and reasoning through interactions among visual, auditory, and linguistic information. |
+| [MEDA](https://arxiv.org/abs/2612.16740) | **ICML'26** | 2026.09.29 | **Attention / Feature**: Editing LVLM activations has shown promise for mitigating hallucination with minimal cost. |
+| [Beyond Attention Imbalance](https://arxiv.org/abs/2609.37263) | **ICML'26** | 2026.09.29 | **Attention / Feature**: While Large Vision-Language Models (LVLMs) achieve remarkable success, hallucinations remain a significant barrier to their reliable deployment. |
+| [OmniConfess](https://arxiv.org/abs/2610.02999) | arXiv'26 | 2026.10.02 | **Attention / Feature**: Eliciting Token Confessions to Mitigate Omni-Modal Hallucination: Existing inference-time methods can reduce hallucinations, but rarely reveal which evidence sustains a generated commitment. |
+| [Mitigating Video Hallucinations via Attention-Guided Representation Perturbation](https://arxiv.org/abs/2610.19728) | arXiv'26 | 2026.10.14 | **Attention / Feature**: Contrastive decoding (CD) can mitigate these hallucinations, but its effectiveness depends on how the negative branch weakens visual evidence. |
+| [DreamRealm](https://arxiv.org/abs/2611.06433) | arXiv'26 | 2026.11.04 | **Attention / Feature**: Multimodal large language models (MLLMs) remain prone to visual hallucinations when correct responses depend on subtle visual details. |
+| [SADI](https://doi.org/10.1145/3799682.3841021) | **CIKM'26** | 2026.11.06 | **Attention / Feature**: Large Vision-Language Models (LVLMs) persistently suffer from object hallucinations, generating plausible yet factually incorrect outputs that fabricate objects non-existent in the visual input. |
+| [VOPE](https://arxiv.org/abs/2511.13420) | **ACMMM'26** | 2026.11.09 | **Attention / Feature**: Most research on hallucinations in Large Vision-Language Models (LVLMs) focuses on factual description tasks that prohibit any output absent from the image. |
+| [Geo3R](https://arxiv.org/abs/2607.21085) | **ACMMM'26** | 2026.11.09 | **Attention / Feature**: Geo3R: Mitigating Spatial Reasoning Hallucination in Multimodal Large Language Models. |
+| [Mitigating Hallucinations in Large Vision-Language Models via Visual Consistency-Guided Intervention](https://doi.org/10.1145/3767308.3836340) | **ACMMM'26** | 2026.11.09 | **Attention / Feature**: Mitigating Hallucinations in Large Vision-Language Models via Visual Consistency-Guided Intervention. |
+| [Ensuring Semantic Convergence to Visual Evidence for Hallucination Mitigation in MLLMs](https://doi.org/10.1145/3767308.3836339) | **ACMMM'26** | 2026.11.09 | **Attention / Feature**: Multimodal Large Language Models (MLLMs) have demonstrated remarkable performance in vision–language reasoning. |
+| [Beyond the Logits](https://doi.org/10.1145/3767308.3835945) | **ACMMM'26** | 2026.11.09 | **Attention / Feature**: Multimodal Large Language Models (MLLMs) have shown remarkable capabilities, yet they are prone to visual hallucinations: generating text that contradicts visual evidence. |
+| [Seeing Objects Is Not Enough: Mitigating Relation Hallucinations in Vision-Language Models](https://arxiv.org/abs/2612.05017) | arXiv'26 | 2026.12.03 | **Attention / Feature**: Although many prior studies have focused on mitigating object hallucinations, relation judgments pose a greater challenge because recognizing two objects does not by itself reveal how they are related. |
+| [Modality-Decoupled Activation Steering for Hallucination Reduction in Audio-Visual Large Language Models](https://arxiv.org/abs/2612.10491) | arXiv'26 | 2026.12.03 | **Attention / Feature**: Hallucination remains a critical challenge in audio-visual large language models (avLLMs). |
+| [Say What You See](https://arxiv.org/abs/2612.07587) | arXiv'26 | 2026.12.04 | **Attention / Feature**: Vision-language models hallucinate, emitting tokens whose semantics the image does not support. |
+| [Mitigating Numerical Hallucinations in LVLMs via Counting-Sensitive Visual Enhancement](https://arxiv.org/abs/2612.16722) | arXiv'26 | 2026.12.10 | **Attention / Feature**: However, LVLMs still suffer from numerical hallucinations, generating quantities that are inconsistent with the visual input. |
+| [FoRSE](https://arxiv.org/abs/2612.32055) | arXiv'26 | 2026.12.19 | **Attention / Feature**: Yet they often suffer from temporal hallucinations: they assert temporal information, such as the order or direction of events, that is not supported by the video. |
 </details>
 
 <details>
-<summary><strong>💡 External Augmentation, Prompting & Verification (96 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
+<summary><strong>💡 External Augmentation, Prompting & Verification (103 papers)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Method | Pub | Date | Methodology |
 | :--- | :---: | :---: | :--- |
@@ -621,6 +763,13 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [Not Every ROI Is Reliable Evidence](https://arxiv.org/abs/2612.32899) | arXiv'26 | 2026.12.20 | **Not Every ROI Is Reliable Evidence**: We introduce \textbf{Med-GraphCURE}, a training-free framework that constructs graph-guided \textbf{C}ompact and \textbf{U}nified \textbf{R}egion \textbf{E}vidence. |
 | [Where Medical Responses First...](https://arxiv.org/abs/2612.34602) | arXiv'26 | 2026.12.21 | **Where Medical Responses First...**: To address these limitations, we propose MedFH, a unified framework for First-Hallucination-aware detection and correction. |
 
+| [Risk-aware Selective Prompting for Hallucination Mitigation in Large Vision-Language Models](https://arxiv.org/abs/2605.28123) | arXiv'26 | 2026.05.27 | **Verification / RAG**: Prompt-based verification is widely used to mitigate hallucinations in large vision-language models (LVLMs), yet when it helps remains poorly understood. |
+| [RelCheck](https://arxiv.org/abs/2609.27890) | arXiv'26 | 2026.08.21 | **Verification / RAG**: Dual-Evidence Spatial Grounding for VLM Hallucination Correction: Multimodal large language models (MLLMs) frequently generate text that is inconsistent with the input image. |
+| [Semantic-Spatial Agreement Verification for Mitigating Object Hallucination in Multimodal Large Language Models](https://arxiv.org/abs/2609.17269) | arXiv'26 | 2026.09.15 | **Verification / RAG**: We propose Semantic-Spatial Agreement Verification (SSAV), a training-free method for verifying object claims. |
+| [TAVR-VLM](https://arxiv.org/abs/2606.26874) | **LNCS'26** | 2026.09.22 | TAVR-VLM: Risk-Conditioned Causal Grounding for Hallucination-Resistant Report Generation. |
+| [Omni-Woodpecker](https://arxiv.org/abs/2610.27103) | arXiv'26 | 2026.10.19 | **Verification / RAG**: Recent Omni LLMs (OLLMs) have demonstrated remarkable capabilities in joint audio-visual reasoning, yet cross-modal hallucinations remain a major challenge. |
+| [Mitigating Visual Hallucinations via Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation](https://arxiv.org/abs/2510.09733) | **ACMMM'26** | 2026.11.09 | **Verification / RAG**: However, in such multi-image settings, VLMs still often suffer from visual hallucinations and struggle to accurately identify the question-relevant evidence needed for reliable reasoning. |
+| [EVA](https://arxiv.org/abs/2611.33706) | arXiv'26 | 2026.11.25 | **Verification / RAG**: Hallucinations in multimodal large language models (MLLMs) often arise from visual assumptions that go unchecked. |
 </details>
 
 <p align="right"><a href="#top">⬆ Back to Top</a></p>
@@ -643,7 +792,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 </p>
 
 <details>
-<summary><strong>📋 Comprehensive Benchmark List (125 benchmarks)</strong> &nbsp;<em>(click to expand)</em></summary>
+<summary><strong>📋 Comprehensive Benchmark List (145 benchmarks)</strong> &nbsp;<em>(click to expand)</em></summary>
 
 | Benchmark | Pub | Date | Size | Task | Metric | Object | Attribute | Relation | Other / Focus | LLM Free | Human Ann. Free |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -773,6 +922,26 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [LIVE](https://arxiv.org/abs/2611.35892) | arXiv'26 | 2026.11.26 | N/A | Dis | Acc / HR | ✅ | ❌ | ❌ | Multi-Image | ❌ | ❌ |
 | [HalluWord](https://arxiv.org/abs/2611.40884) | arXiv'26 | 2026.11.30 | N/A | Dis | Acc / HR | ✅ | ❌ | ❌ | Word-Level | ❌ | ❌ |
 
+| [OmniHalluc-L](https://arxiv.org/abs/2606.03614) | **EMNLP'26** | 2026.01.01 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Omni-Modal | ❌ | ❌ |
+| [VERHallu](https://arxiv.org/abs/2601.10010) | arXiv'26 | 2026.01.15 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ✅ | Video / Temporal | ❌ | ❌ |
+| [GHOST](https://doi.org/10.1109/wacv61042.2026.00596) | **WACV'26** | 2026.03.06 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Fine-Grained Eval | ❌ | ❌ |
+| [Dr.V](https://arxiv.org/abs/2509.11866) | **IJCV'26** | 2026.05.20 | N/A | Dis & Gen | Acc / HR | ✅ | ✅ | ✅ | Video / Temporal | ❌ | ❌ |
+| [ReactBench](https://arxiv.org/abs/2605.29579) | arXiv'26 | 2026.05.28 | N/A | Dis & Gen | Acc / HR | ✅ | ✅ | ❌ | Cause Attribution | ❌ | ❌ |
+| [ELV-Halluc](https://arxiv.org/abs/2508.21496) | **CVPR'26** | 2026.06.01 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ✅ | Video / Temporal | ❌ | ❌ |
+| [SVHalluc](https://arxiv.org/abs/2606.02642) | **CVPR'26** | 2026.06.01 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Audio / Speech | ❌ | ❌ |
+| [Fine-Grained Multi-Image Object Hallucination Benchmark](https://arxiv.org/abs/2608.30653) | **CVPR'26** | 2026.06.01 | N/A | Dis & Gen | Acc / HR | ✅ | ✅ | ✅ | Multi-Image | ❌ | ❌ |
+| [MoHallBench](https://arxiv.org/abs/2607.01117) | arXiv'26 | 2026.07.01 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ✅ | Video / Temporal | ❌ | ❌ |
+| [FaithViP](https://doi.org/10.1109/tcsvt.2026.3708848) | **IEEE TCSVT'26** | 2026.07.01 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Visual Prompts | ❌ | ❌ |
+| [KnowHal](https://arxiv.org/abs/2608.03782) | arXiv'26 | 2026.08.04 | N/A | Dis & Gen | Acc / HR | ✅ | ✅ | ✅ | Knowledge Conflict | ❌ | ❌ |
+| [No Place to Hide](https://arxiv.org/abs/2606.31933) | **LNCS'26** | 2026.09.25 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ✅ | Video / Temporal | ❌ | ❌ |
+| [Hallucination Benchmark for Speech Foundation Models](https://arxiv.org/abs/2510.16567) | **Interspeech'26** | 2026.09.27 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Audio / Speech | ❌ | ❌ |
+| [MISHAP-Bench](https://arxiv.org/abs/2609.33893) | arXiv'26 | 2026.09.27 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Audio / Speech | ❌ | ❌ |
+| [Before the Token Commits](https://arxiv.org/abs/2609.34772) | arXiv'26 | 2026.09.28 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Diffusion VLM | ❌ | ❌ |
+| [Benchmarking VLM Medical Hallucination across 5 Modalities](https://arxiv.org/abs/2611.29934) | arXiv'26 | 2026.11.23 | N/A | Dis & Gen | Acc / HR | ✅ | ✅ | ❌ | Medical VLM | ❌ | ❌ |
+| [Beyond Visual Hallucinations](https://arxiv.org/abs/2612.03202) | arXiv'26 | 2026.12.02 | N/A | Dis & Gen | Acc / HR | ✅ | ✅ | ✅ | Video / Temporal | ❌ | ❌ |
+| [Did It Actually Happen? Benchmarking Hallucinations in Instruction-Guided Procedural Video Understanding](https://arxiv.org/abs/2612.04816) | arXiv'26 | 2026.12.03 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ✅ | Video / Temporal | ❌ | ❌ |
+| [CrossExam](https://arxiv.org/abs/2612.20789) | arXiv'26 | 2026.12.13 | N/A | Dis & Gen | Acc / HR | ✅ | ✅ | ❌ | Fine-Grained Eval | ❌ | ❌ |
+| [SBHA](https://doi.org/10.1007/978-981-92-9108-3_6) | **LNCS'26** | 2026.12.14 | N/A | Dis & Gen | Acc / HR | ✅ | ❌ | ❌ | Fine-Grained Eval | ❌ | ❌ |
 </details>
 
 *Legend: `Dis` = discriminative; `Gen` = generative. `LLM Free` and `Human Ann. Free` cover both benchmark construction and official scoring.*
@@ -832,37 +1001,42 @@ Derived from the **attribution gap** recurring across the literature—a lower h
 7. [A Comprehensive Taxonomy of Hallucinations in Large Language Models](https://arxiv.org/pdf/2508.01781) (2025.08.03)
 8. [Large Language Models Hallucination: A Comprehensive Survey](https://arxiv.org/pdf/2510.06265.pdf) (2025.10.05)
 9. [A Concise Review of Hallucinations in LLMs and their Mitigation](https://arxiv.org/pdf/2512.02527) (2025.12.02)
+10. [Hallucination Is Not One Thing: A Two-Axis Taxonomy for Structured Diagnosis in Generative AI](https://doi.org/10.1109/access.2026.3718830) (**IEEE Access 2026**, 2026.01.01)
 
 ### II. Core Surveys on Hallucination in MLLMs/VLMs
-10. **[A Survey on Hallucination in Large Vision-Language Models](https://arxiv.org/pdf/2402.00253.pdf) (2024.02.01)**
-11. **[Hallucination of Multimodal Large Language Models: A Survey](https://arxiv.org/pdf/2404.18930.pdf) (2024.04.29)**
-12. **[Unveiling Hallucination in Text, Image, Video, and Audio Foundation Models: A Comprehensive Survey](https://arxiv.org/pdf/2405.09589.pdf) (2024.05.20)**
-13. **[Review of Hallucination Understanding in Large Language and Vision Models](https://arxiv.org/pdf/2510.00034.pdf) (2025.09.26)**
-14. [From Perception to Cognition: A Survey of Vision-Language Interactive Reasoning in Multimodal Large Language Models](https://arxiv.org/pdf/2509.25373.pdf) (2025.09.29)
-15. **[Distorted or Fabricated? A Survey on Hallucination in Video LLMs](https://arxiv.org/pdf/2604.12944) (2026.04.14)**
+11. **[A Survey on Hallucination in Large Vision-Language Models](https://arxiv.org/pdf/2402.00253.pdf) (2024.02.01)**
+12. **[Hallucination of Multimodal Large Language Models: A Survey](https://arxiv.org/pdf/2404.18930.pdf) (2024.04.29)**
+13. **[Unveiling Hallucination in Text, Image, Video, and Audio Foundation Models: A Comprehensive Survey](https://arxiv.org/pdf/2405.09589.pdf) (2024.05.20)**
+14. **[Review of Hallucination Understanding in Large Language and Vision Models](https://arxiv.org/pdf/2510.00034.pdf) (2025.09.26)**
+15. [From Perception to Cognition: A Survey of Vision-Language Interactive Reasoning in Multimodal Large Language Models](https://arxiv.org/pdf/2509.25373.pdf) (2025.09.29)
+16. **[Distorted or Fabricated? A Survey on Hallucination in Video LLMs](https://arxiv.org/pdf/2604.12944) (2026.04.14)**
+17. **[Hallucination in Multimodal Foundation Models: A Survey on Causes, Corrections, and Evaluations](https://arxiv.org/abs/2410.15359)** (2024.10.20)
+18. **[Hallucination in Multimodal Large Language Models: A Comprehensive Review of Causes, Detection, and Mitigation](https://doi.org/10.1007/s10462-026-11759-4)** (**AI Review 2026**, 2026.11.23)
 
 ### III. Hallucination Evaluation, Detection, and Benchmarks
-16. **[Benchmark Evaluations, Applications, and Challenges of Large Vision Language Models: A Survey](https://arxiv.org/pdf/2501.02189.pdf) (2025.01.04)**
-17. **[A Survey of Multimodal Hallucination Evaluation and Detection](https://arxiv.org/pdf/2507.19024.pdf)** (**IJCV 2026**, arXiv 2025.07.25)
-18. [Hallucination to Truth: A Review of Fact-Checking and Factuality Evaluation in Large Language Models](https://arxiv.org/pdf/2508.03860) (2025.08.05)
+19. **[Benchmark Evaluations, Applications, and Challenges of Large Vision Language Models: A Survey](https://arxiv.org/pdf/2501.02189.pdf) (2025.01.04)**
+20. **[A Survey of Multimodal Hallucination Evaluation and Detection](https://arxiv.org/pdf/2507.19024.pdf)** (**IJCV 2026**, arXiv 2025.07.25)
+21. [Hallucination to Truth: A Review of Fact-Checking and Factuality Evaluation in Large Language Models](https://arxiv.org/pdf/2508.03860) (2025.08.05)
 
 ### IV. Hallucination Mitigation, RAG Augmentation, and Agents
-19. [A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models](https://arxiv.org/pdf/2401.01313.pdf) (2024.01.02)
-20. [Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey](https://arxiv.org/pdf/2502.06872.pdf) (2025.02.08)
-21. [Ask in Any Modality: A Comprehensive Survey on Multimodal Retrieval-Augmented Generation](https://arxiv.org/pdf/2502.08826.pdf) (2025.02.12)
-22. [LLM-based Agents Suffer from Hallucinations: A Survey of Taxonomy, Methods, and Directions](https://arxiv.org/pdf/2509.18970.pdf) (2025.09.26)
-23. [Mitigating Hallucination in Large Language Models (LLMs): An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems](https://arxiv.org/pdf/2510.24476.pdf) (2025.10.28)
-24. [Attribution Techniques for Mitigating Hallucinated Information in RAG Systems: A Survey](https://arxiv.org/pdf/2601.19927.pdf) (2026.01.10)
-25. [Explainable Hallucination Mitigation in Large Language Models: A Survey](https://doi.org/10.1002/widm.70110) (2026.07.01)
+22. [A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models](https://arxiv.org/pdf/2401.01313.pdf) (2024.01.02)
+23. [Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey](https://arxiv.org/pdf/2502.06872.pdf) (2025.02.08)
+24. [Ask in Any Modality: A Comprehensive Survey on Multimodal Retrieval-Augmented Generation](https://arxiv.org/pdf/2502.08826.pdf) (2025.02.12)
+25. [LLM-based Agents Suffer from Hallucinations: A Survey of Taxonomy, Methods, and Directions](https://arxiv.org/pdf/2509.18970.pdf) (2025.09.26)
+26. [Mitigating Hallucination in Large Language Models (LLMs): An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems](https://arxiv.org/pdf/2510.24476.pdf) (2025.10.28)
+27. [Attribution Techniques for Mitigating Hallucinated Information in RAG Systems: A Survey](https://arxiv.org/pdf/2601.19927.pdf) (2026.01.10)
+28. [Explainable Hallucination Mitigation in Large Language Models: A Survey](https://doi.org/10.1002/widm.70110) (2026.07.01)
+29. [Retrieval-Augmented Generation and Prompt Engineering for Hallucination-Free Multimodal Large Language Models: A Systematic Review](https://doi.org/10.1007/s44443-026-01574-w) (**JKSU-CIS 2026**, 2026.12.14)
 
 ### V. Domain-Specific Applications and Novel Perspectives
-26. [A Survey on Large Language Model Hallucination via a Creativity Perspective](https://arxiv.org/pdf/2402.06647.pdf) (2024.02.02)
-27. [A Survey of LLM-based Agents in Medicine: How far are we from Baymax?](https://arxiv.org/pdf/2502.11211.pdf) (2025.02.16)
-28. [Medical Hallucinations in Foundation Models and Their Impact on Healthcare](https://arxiv.org/pdf/2503.05777.pdf) (2025.02.26)
-29. [A Systematic Literature Review of Code Hallucinations in LLMs](https://arxiv.org/pdf/2511.00776) (2025.11.02)
-30. [Trustworthiness Evaluation of Medical Vision-Language Models: A Scoping Review of Robustness, Grounding, Hallucination, and Uncertainty](https://doi.org/10.2196/preprints.102330) (2026.05.25)
-31. [Phantom References: Hallucinated Citations That Survive Peer Review at Top-Tier Conferences](https://arxiv.org/pdf/2607.00738) (2026.07.01)
-
+30. [A Survey on Large Language Model Hallucination via a Creativity Perspective](https://arxiv.org/pdf/2402.06647.pdf) (2024.02.02)
+31. [A Survey of LLM-based Agents in Medicine: How far are we from Baymax?](https://arxiv.org/pdf/2502.11211.pdf) (2025.02.16)
+32. [Medical Hallucinations in Foundation Models and Their Impact on Healthcare](https://arxiv.org/pdf/2503.05777.pdf) (2025.02.26)
+33. [A Systematic Literature Review of Code Hallucinations in LLMs](https://arxiv.org/pdf/2511.00776) (2025.11.02)
+34. [Trustworthiness Evaluation of Medical Vision-Language Models: A Scoping Review of Robustness, Grounding, Hallucination, and Uncertainty](https://doi.org/10.2196/preprints.102330) (2026.05.25)
+35. [Phantom References: Hallucinated Citations That Survive Peer Review at Top-Tier Conferences](https://arxiv.org/pdf/2607.00738) (2026.07.01)
+36. [A Taxonomy of Machine Hallucination in Radiology](https://doi.org/10.1148/ryai.250203) (**Radiology: AI 2026**, 2026.03.01)
+37. [Rethinking Medical LLM Hallucinations: A System-Level Survey](https://doi.org/10.1016/j.ibmed.2026.100537) (**Intelligence-Based Medicine 2026**, 2026.11.01)
 <p align="right"><a href="#top">⬆ Back to Top</a></p>
 
 ---
@@ -875,7 +1049,7 @@ If you find this survey or repository useful in your research, please consider c
 @article{liu2026survey_mllm_hallucination,
   title={A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation},
   author={Liu, Zijian and Wu, Chu and Duan, Junxian and Shan, Caifeng and Yang, Ming-Hsuan and Fu, Chaoyou and He, Ran},
-  journal={Under Revision, Proceedings of the IEEE},
+  journal={Under Review},
   year={2026}
 }
 ```

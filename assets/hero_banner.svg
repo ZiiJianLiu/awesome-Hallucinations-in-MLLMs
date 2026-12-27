@@ -209,7 +209,7 @@
     <!-- Eyebrow label -->
     <line x1="344" y1="78" x2="392" y2="78" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
     <text x="408" y="83.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700"
-          letter-spacing="2.2" fill="#93C5FD">PROCEEDINGS OF THE IEEE SURVEY COMPANION  ·  2018–2026</text>
+          letter-spacing="2.2" fill="#93C5FD">MULTIMODAL HALLUCINATION SURVEY COMPANION  ·  2018–2026</text>
 
     <!-- Main Title -->
     <text x="344" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="59" font-weight="800"
@@ -251,7 +251,7 @@
     <rect x="1238" y="280" width="290" height="48" rx="24" fill="#10294A" stroke="#F59E0B" stroke-width="1.8"/>
     <circle cx="1272" cy="304" r="5" fill="#F59E0B"/>
     <text x="1394" y="310.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700"
-          fill="#F8FAFC" text-anchor="middle">576+ Curated Papers</text>
+          fill="#F8FAFC" text-anchor="middle">743+ Curated Papers</text>
   </g>
 
   <!-- Crisp outer border -->

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Awesome Hallucinations in MLLMs — Interactive Paper Explorer</title>
-  <meta name="description" content="Search and filter 576+ curated papers on MLLM hallucinations (mitigations, benchmarks, and surveys, 2018–2026)." />
+  <meta name="description" content="Search and filter 743+ curated papers on MLLM hallucinations (causes &amp; analysis, mitigations, benchmarks, and surveys, 2018–2026)." />
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -146,8 +146,8 @@
     /* KPI Cards */
     .kpis {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
       margin-bottom: 20px;
     }
     .kpi {
@@ -270,11 +270,13 @@
     }
     .badge-pr { background: var(--badge-pr-bg); color: var(--badge-pr-fg); }
     .badge-arxiv { background: var(--badge-arxiv-bg); color: var(--badge-arxiv-fg); }
+    .badge-cat-cau { background: rgba(230, 138, 62, 0.16); color: #b85d19; }
     .badge-cat-mit { background: rgba(70, 115, 172, 0.14); color: var(--blue); }
     .badge-cat-ben { background: rgba(95, 163, 168, 0.16); color: #2d767c; }
-    .badge-cat-sur { background: rgba(230, 138, 62, 0.16); color: #b85d19; }
+    .badge-cat-sur { background: rgba(139, 92, 246, 0.16); color: #6d28d9; }
+    [data-theme="dark"] .badge-cat-cau { color: #f5b041; }
     [data-theme="dark"] .badge-cat-ben { color: #7dd3fc; }
-    [data-theme="dark"] .badge-cat-sur { color: #f5b041; }
+    [data-theme="dark"] .badge-cat-sur { color: #c4b5fd; }
     .date-label { font-size: 0.76rem; color: var(--subtle); font-variant-numeric: tabular-nums; }
     .card-title {
       margin: 0;
@@ -419,7 +421,7 @@
       <div class="brand">
         <img src="./logo.svg" alt="Awesome Hallucinations in MLLMs Logo" />
         <div>
-          <div class="eyebrow">Proceedings of the IEEE Survey Companion · 2018–2026</div>
+          <div class="eyebrow">Multimodal Hallucination Survey Companion · 2018–2026</div>
           <h1>Awesome Hallucinations in MLLMs</h1>
           <p class="subtitle">Interactive Explorer · Data → Module → Token → Model → Response</p>
         </div>
@@ -439,6 +441,11 @@
         <div class="kpi-value" id="kpiTotal">—</div>
         <div class="kpi-sub">2018 – Dec 2026</div>
       </button>
+      <button class="kpi" data-cat="Causes & Analysis" style="--kpi-color:#e68a3e;" type="button">
+        <div class="kpi-label">Causes &amp; Analysis</div>
+        <div class="kpi-value" id="kpiCau">—</div>
+        <div class="kpi-sub">Attribution &amp; detection</div>
+      </button>
       <button class="kpi" data-cat="Mitigation" style="--kpi-color:#4673ac;" type="button">
         <div class="kpi-label">Mitigations</div>
         <div class="kpi-value" id="kpiMit">—</div>
@@ -449,7 +456,7 @@
         <div class="kpi-value" id="kpiBen">—</div>
         <div class="kpi-sub">Dis / Gen / Dis &amp; Gen</div>
       </button>
-      <button class="kpi" data-cat="Survey" style="--kpi-color:#e68a3e;" type="button">
+      <button class="kpi" data-cat="Survey" style="--kpi-color:#8b5cf6;" type="button">
         <div class="kpi-label">Surveys</div>
         <div class="kpi-value" id="kpiSur">—</div>
         <div class="kpi-sub">LLM &amp; MLLM reviews</div>
@@ -463,6 +470,7 @@
       <div class="filters-row">
         <select id="categoryFilter" aria-label="Filter by category">
           <option value="All">All Categories</option>
+          <option value="Causes & Analysis">Causes &amp; Analysis</option>
           <option value="Mitigation">Mitigation Methods</option>
           <option value="Benchmark">Benchmarks</option>
           <option value="Survey">Surveys &amp; Reviews</option>
@@ -509,7 +517,7 @@
       <pre id="bibtexText">@article{liu2026survey_mllm_hallucination,
   title={A Survey of Hallucinations in MLLMs: From Pipeline Taxonomy to Mitigation and Evaluation},
   author={Liu, Zijian and Wu, Chu and Duan, Junxian and Shan, Caifeng and Yang, Ming-Hsuan and Fu, Chaoyou and He, Ran},
-  journal={Under Revision, Proceedings of the IEEE},
+  journal={Under Review},
   year={2026}
 }</pre>
       <div class="modal-actions">
@@ -616,7 +624,7 @@
       }
 
       grid.innerHTML = slice.map((p) => {
-        const catClass = p.category === "Mitigation" ? "badge-cat-mit" : p.category === "Benchmark" ? "badge-cat-ben" : "badge-cat-sur";
+        const catClass = p.category === "Causes & Analysis" ? "badge-cat-cau" : p.category === "Mitigation" ? "badge-cat-mit" : p.category === "Benchmark" ? "badge-cat-ben" : "badge-cat-sur";
         const venueClass = p.peer_reviewed ? "badge-pr" : "badge-arxiv";
         const metricInfo = p.metric ? `Metric: ${escapeHtml(p.metric)}` : escapeHtml(p.subcategory);
         return `<article class="card">
@@ -654,6 +662,7 @@
       const data = await res.json();
       allPapers = data.papers;
       $("kpiTotal").textContent = data.counts.total;
+      $("kpiCau").textContent = data.counts.causes;
       $("kpiMit").textContent = data.counts.mitigation;
       $("kpiBen").textContent = data.counts.benchmark;
       $("kpiSur").textContent = data.counts.survey;

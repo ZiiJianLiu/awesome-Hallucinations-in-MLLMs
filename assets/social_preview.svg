@@ -198,7 +198,7 @@
 
   <!-- Eyebrow -->
   <text x="640" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700"
-        letter-spacing="2.4" fill="#93C5FD" text-anchor="middle">PROCEEDINGS OF THE IEEE SURVEY COMPANION  ·  2018–2026</text>
+        letter-spacing="2.4" fill="#93C5FD" text-anchor="middle">MULTIMODAL HALLUCINATION SURVEY COMPANION  ·  2018–2026</text>
 
   <!-- Main Title -->
   <text x="640" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="52" font-weight="800"
@@ -211,13 +211,13 @@
   <!-- 3 crisp metric chips -->
   <g transform="translate(0, 418)">
     <rect x="250" y="0" width="236" height="56" rx="14" fill="#102440" stroke="#60A5FA" stroke-width="1.8"/>
-    <text x="368" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">576+ Papers</text>
+    <text x="368" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">743+ Papers</text>
 
     <rect x="522" y="0" width="236" height="56" rx="14" fill="#0E2A2B" stroke="#2DD4BF" stroke-width="1.8"/>
-    <text x="640" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">420 Mitigations</text>
+    <text x="640" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">518 Mitigations</text>
 
     <rect x="794" y="0" width="236" height="56" rx="14" fill="#261A0D" stroke="#F59E0B" stroke-width="1.8"/>
-    <text x="912" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">125 Benchmarks</text>
+    <text x="912" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC" text-anchor="middle">145 Benchmarks</text>
   </g>
 
   <!-- Centered 5-level pipeline strip -->
