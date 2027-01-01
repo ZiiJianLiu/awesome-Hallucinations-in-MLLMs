@@ -900,6 +900,7 @@ Key takeaways distilled from our controlled comparison (Section IV-F, Tables IV�
 | [RSHBench](https://arxiv.org/pdf/2603.02754) | arXiv'26 | 2026.03.03 | N/A | Dis & Gen | Acc / Hallucination Rate | ✅ | ✅ | ✅ | Remote Sensing | ✅ | ❌ |
 | [FINER](https://arxiv.org/pdf/2603.17662) | arXiv'26 | 2026.03.18 | N/A | Dis | Acc / Hallucination Rate | ✅ | ✅ | ✅ | Fine-Grained Negatives | ✅ | ❌ |
 | [FREAK](https://arxiv.org/pdf/2603.19765) | arXiv'26 | 2026.03.20 | N/A | Dis | Accuracy | ✅ | ✅ | ✅ | Counter-Commonsense | ✅ | ❌ |
+| [GameplayQA](https://arxiv.org/abs/2603.24329) | **ACL'26** | 2026.03.25 | 2.4K | Dis | Acc | ❌ | ❌ | ❌ | Gameplay Video | ❌ | ❌ |
 | [CDH-Bench](https://arxiv.org/pdf/2603.27982) | arXiv'26 | 2026.03.30 | N/A | Dis | CF-Acc/CFAD/CCR/RPD | ✅ | ✅ | ✅ | Commonsense Conflict | ✅ | ❌ |
 | [M2-Verify](https://arxiv.org/pdf/2604.01306) | arXiv'26 | 2026.04.01 | 469,000+ | Dis | Micro-F1 | ✅ | ✅ | ✅ | Scientific Claims | ✅ | ❌ |
 | [DetailVerifyBench](https://arxiv.org/pdf/2604.05623) | arXiv'26 | 2026.04.07 | 1,000 | Dis | Span/Token Localization | ✅ | ✅ | ✅ | Long Captions | ✅ | ❌ |
